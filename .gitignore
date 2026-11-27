@@ -1,0 +1,8 @@
+node_modules/
+.pnpm-store/
+/out/
+.remotion/
+/.yomiyasu/
+.DS_Store
+
+/assets/reference/

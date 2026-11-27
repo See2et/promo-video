@@ -1,0 +1,54 @@
+id,path,description,scene,source,author,permission,credit,width,height,fps,duration,in,out,crop
+logo-light,assets/media/brand/light.svg,明色背景用SVG,明背景の全区間,Downloads/SVRC新ロゴ(312152)_透過_明色背景用_svg.svg,未確認,試作に使用・上映条件未確認,未確認,210mm,210mm,,,,,なし
+logo-dark,assets/media/brand/dark.svg,暗色背景用SVG,暗背景の全区間,Downloads/SVRC新ロゴ(312152)_透過_暗色背景用_svg.svg,未確認,試作に使用・上映条件未確認,未確認,210mm,210mm,,,,,なし
+report,assets/reference/svrc_活動報告大会_2026.pdf,活動報告資料（17ページ）,事実確認,Downloads/svrc_活動報告大会_2026.pdf,未確認,参照用・本編への転用は未確認,未確認,960pt,540pt,,,,,
+japan-prefectures,src/config/japan-paths.json,日本47都道府県の行政界を抽出・投影,タイトル・所在地・NUMA,https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson,Natural Earth,パブリックドメイン,Natural Earth,,,,,,,
+fujisawa,src/config/maps/fujisawa.json,藤沢市周辺の広域図,所在地・NUMA,https://cyberjapandata.gsi.go.jp/xyz/experimental_bvmap/10/{x}/{y}.pbf,国土地理院,国土地理院コンテンツ利用規約・出典明示,国土地理院ベクトルタイル提供実験（加工）,,,,,,,SFCを中心に抽出・投影
+endo,src/config/maps/endo.json,遠藤周辺の地図,所在地・NUMA,https://cyberjapandata.gsi.go.jp/xyz/experimental_bvmap/13/{x}/{y}.pbf,国土地理院,国土地理院コンテンツ利用規約・出典明示,国土地理院ベクトルタイル提供実験（加工）,,,,,,,SFCを中心に抽出・投影
+campus,src/config/maps/campus.json,キャンパス周辺の詳細図,所在地・部室・NUMA,https://cyberjapandata.gsi.go.jp/xyz/experimental_bvmap/15/{x}/{y}.pbf,国土地理院,国土地理院コンテンツ利用規約・出典明示,国土地理院ベクトルタイル提供実験（加工）,,,,,,,SFCを中心に抽出・投影
+campus-lod1,src/config/maps/campus-lod1.json,藤沢市の建築物モデルからSFC周辺を抽出,所在地・部室・エンディング,https://www.geospatial.jp/ckan/dataset/plateau-14205-fujisawa-shi-2025,藤沢市,PLATEAUサイトポリシー第3節・出典と加工を明示,藤沢市 3D都市モデル（Project PLATEAU・2025年度）を加工,,,,,,,LOD1屋根外形と上下端の差を使用
+kamo-pond,src/config/maps/kamo-pond.json,鴨池の水面,所在地・部室・NUMA,https://cyberjapandata.gsi.go.jp/xyz/experimental_bvmap/15/{x}/{y}.pbf,国土地理院,国土地理院コンテンツ利用規約・出典明示,国土地理院ベクトルタイル提供実験（加工）,,,,,,,鴨池の岸線を閉じたパスに結合
+approach-roads,src/config/maps/approach-roads.json,広域ズーム中に表示する幹線道路,所在地・NUMA,https://cyberjapandata.gsi.go.jp/xyz/experimental_bvmap/10/{x}/{y}.pbf,国土地理院,国土地理院コンテンツ利用規約・出典明示,国土地理院ベクトルタイル提供実験（加工）,,,,,,,国道・高速道路と都道府県道を抽出
+approach-rail,src/config/maps/approach-rail.json,藤沢周辺の鉄道線,所在地・NUMA,https://cyberjapandata.gsi.go.jp/xyz/experimental_bvmap/10/{x}/{y}.pbf,国土地理院,国土地理院コンテンツ利用規約・出典明示,国土地理院ベクトルタイル提供実験（加工）,,,,,,,運行中の単線・複線以上を抽出
+meetings-meeting-puzzlegame,assets/media/pictures/meetings/meeting-puzzlegame.png,仮想空間で卓を囲む様子,定例集会,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,3840,2160,,,,,全体を表示
+meetings-meeting1,assets/media/pictures/meetings/meeting1.png,SVRCのロゴを背景にした集合写真1,集合写真候補・会合未特定,制作担当者から提供,未確認,予備・上映と翌年度の再利用は未確認,未確認,3840,2160,,,,,未使用
+meetings-meeting2,assets/media/pictures/meetings/meeting2.png,SVRCのロゴを背景にした集合写真2,集合写真候補・会合未特定,制作担当者から提供,未確認,予備・上映と翌年度の再利用は未確認,未確認,3840,2160,,,,,未使用
+meetings-sokei-yamato-game,assets/media/pictures/meetings/sokei-yamato-game.png,交流会のクイズ画面,NUMA候補,制作担当者から提供,未確認,予備・上映と翌年度の再利用は未確認,未確認,2560,1440,,,,,未使用
+meetings-sokei-yamato,assets/media/pictures/meetings/sokei-yamato.png,早慶・大和交流会の集合写真,NUMA,制作担当者から提供,未確認,試写に使用・上映と翌年度の再利用は未確認,未確認,3840,2160,,,,,全体を表示
+meetings-waseda,assets/media/pictures/meetings/waseda.png,交流時の発表画面（waseda）,NUMA,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,2560,1440,,,,,全体を表示
+meetings-yamato,assets/media/pictures/meetings/yamato.png,大和大学VRチームの発表画面,NUMA,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,2560,1440,,,,,全体を表示
+room-headsets,assets/media/pictures/room/headsets.jpg,ヘッドセットを並べた機材写真,部室・機材,制作担当者から提供,未確認,試写に使用・上映と翌年度の再利用は未確認,未確認,1500,500,,,,,左375px・上97pxから715×403pxを表示
+room-room-back,assets/media/pictures/room/room-back.jpg,部室の室内,部室・機材,制作担当者から提供,未確認,試写に使用・上映と翌年度の再利用は未確認,未確認,4624,3472,,,,,中央を504:480に切り出して表示用PNGへ縮小
+room-room-pc,assets/media/pictures/room/room-pc.jpg,デスクトップPCとモニター,部室・機材,制作担当者から提供,未確認,試写に使用・上映と翌年度の再利用は未確認,未確認,4624,3472,,,,,504:480の枠に合わせて左右をトリミング
+tanafes-PXL_20260705_043532807,assets/media/pictures/tanafes/PXL_20260705_043532807.jpg,七夕祭の会場全景,七夕祭・予備,制作担当者から提供,未確認,予備・上映と翌年度の再利用は未確認,未確認,4624,3472,,,,,未使用
+tanafes-display,assets/media/pictures/tanafes/display.jpg,ポスターと展示物,七夕祭・予備,制作担当者から提供,未確認,予備・上映と翌年度の再利用は未確認,未確認,2880,2160,,,,,未使用
+tanafes-full-tracking,assets/media/pictures/tanafes/full-tracking.jpg,七夕祭のVR体験風景,七夕祭・VR体験,制作担当者から提供,未確認,試写に使用・上映と翌年度の再利用は未確認,未確認,4624,3472,,,,,横長の枠に合わせて上下を整理（中央・縦55%）
+tanafes-register,assets/media/pictures/tanafes/register.jpg,七夕祭の頒布卓,七夕祭・会誌,制作担当者から提供,未確認,試写に使用・上映と翌年度の再利用は未確認,未確認,4032,3024,,,,,頒布卓を中心に表示（中央・縦62%）
+qr-site,assets/media/qr/site.svg,公式サイトのQRコード,エンディング・旧試写版,https://sites.google.com/keio.jp/svrc,指定URLから生成,制作素材,不要,592,592,,,,,余白4セルを含む全体
+qr-x,assets/media/qr/x.svg,XのQRコード,エンディング・旧試写版,https://x.com/sfcvr,指定URLから生成,制作素材,不要,592,592,,,,,余白4セルを含む全体
+font-noto-sans-jp,assets/media/fonts/NotoSansJP.ttf,Noto Sans JP 可変フォント,全編の表示文字,https://github.com/google/fonts/tree/main/ofl/notosansjp,Adobe ほか（同梱のライセンス参照）,SIL Open Font License 1.1,assets/media/fonts/OFL.txt,,,,,,,
+bgm-aerial-vision,assets/media/music/aerial-vision-ambient-minimal-techno-60-seconds-edit-324074.mp3,Aerial Vision (Ambient Minimal Techno) - 60 Seconds Edit,全編,https://pixabay.com/music/upbeat-aerial-vision-ambient-minimal-techno-60-seconds-edit-324074/,Musinova,Pixabay Content License,表記任意,,,,60.888,0,60,
+tanafes-book-cover,assets/media/pictures/tanafes/book-cover.png,会誌の表紙,七夕祭・会誌,制作担当者から提供,未確認,試写に使用・上映と翌年度の再利用は未確認,未確認,2480,3508,,,,,全体を表示
+tanafes-youkoso,assets/media/pictures/tanafes/youkoso.jpg,歓迎ボード,七夕祭・VR体験,制作担当者から提供,未確認,試写に使用・上映と翌年度の再利用は未確認,未確認,4000,2252,,,,,歓迎ボードを横長に表示（中央・縦42%）
+tanafes-display2,assets/media/pictures/tanafes/display2.jpg,ポスターと展示卓,七夕祭・技術展示,制作担当者から提供,未確認,試写に使用・上映と翌年度の再利用は未確認,未確認,4000,2252,,,,,上側のポスターを優先（中央・縦16%）
+tanafes-display-devices,assets/media/pictures/tanafes/display-devices.jpg,展示機材,七夕祭・技術展示,制作担当者から提供,未確認,試写に使用・上映と翌年度の再利用は未確認,未確認,4000,2252,,,,,卓上の機材を中心に表示（中央・縦58%）
+lt-speaker,assets/media/videos/original/2026-11-13 22-48-50-00.06.39.347-00.06.50.141-seg1.mp4,発表者とスクリーン,LT会,制作担当者から提供,未確認,内部試写のみ・上映と翌年度の再利用は未確認,未確認,1920,1080,60,13.883333,4,7,左96px・上96pxから1728×972pxを表示。録画音声はミュート
+lt-audience,assets/media/videos/original/2026-11-13 22-48-50-00.10.51.357-00.11.05.386-seg2.mp4,会場と客席,LT会・予備,制作担当者から提供,未確認,内部試写のみ・上映と翌年度の再利用は未確認,未確認,1920,1080,60,15.5,,,未使用
+lt-slides,assets/media/videos/original/2026-11-13 23-04-43-00.05.42.819-00.05.58.842.mp4,発表スライドと発表者,LT会,制作担当者から提供,未確認,内部試写のみ・上映と翌年度の再利用は未確認,未確認,1920,1080,60,19.133333,6,9,左360px・上240pxから1200×675pxを表示。録画音声はミュート
+numa-campuses,src/config/maps/numa-members.json,加盟団体の代表地点（SFCは既存の地図座標）,NUMA,https://numa-meta.com/members/ ・ https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html,NUMA・国土交通省ほか（個別の出典はASSETS.md）,国土数値情報・出典と加工を表示,国土数値情報（学校）等を加工・NUMA,,,,,,,
+meetings-meegting3,assets/media/pictures/meetings/meegting3.png,集会で向かい合うアバター,定例集会,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,3840,2160,,,,,全体を表示
+meetings-meeting4,assets/media/pictures/meetings/meeting4.png,会話中のアバター,定例集会,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,3840,2160,,,,,全体を表示
+room-back-panel,assets/media/pictures/room/room-back-panel.png,部室の室内・表示用静止画,部室・機材,assets/media/pictures/room/room-back.jpg,未確認,試写に使用・上映と翌年度の再利用は未確認,未確認,504,480,,,,,中央切り取り・表示寸法に縮小済み
+lt-face-gasket,assets/media/videos/original/2026-11-13 22-05-38-00.20.38.212-00.20.50.574.mp4,フェイスガスケットの発表,LT会,制作担当者から提供,未確認,内部試写のみ・上映と翌年度の再利用は未確認,未確認,1920,1080,60,12.5,2,6,左408px・上225pxから960×720pxを表示。録画音声はミュート
+projects-world1,assets/media/pictures/projects/world1.png,線路を映すライブカメラの画面,会員の制作物,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,3840,2160,,,,,上下を切り取り（中央・縦44%）
+projects-world2,assets/media/pictures/projects/world2.png,天の川星座巡りツアーの画面,会員の制作物,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,1200,900,,,,,上下を中央で切り取り
+projects-world3,assets/media/pictures/projects/world3.png,行列の積を表示した制作画面,会員の制作物,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,1082,631,,,,,左右を中央で切り取り
+projects-virtual-theta,assets/media/pictures/projects/virtual-theta.png,ステージと客席があるワールド,会員の制作物,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,800,600,,,,,上下を中央で切り取り
+projects-accesory,assets/media/pictures/projects/accesory.png,SVRCのヘアアクセサリー,会員の制作物,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,848,597,,,,,左右を中央で切り取り
+projects-world0,assets/media/pictures/projects/world0.png,車が写るワールドのタイトル画面,会員の制作物,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,800,600,,,,,上下を中央で切り取り
+projects-tool-making,assets/media/pictures/projects/tool-making.png,ツールの設定画面,会員の制作物,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,661,409,,,,,上下を中央で切り取り
+meetings-sokei,assets/media/pictures/meetings/sokei.png,早慶交流会の集合写真,他大学との交流,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,1468,1005,,,,,全体を表示
+meetings-numa,assets/media/pictures/meetings/numa.png,NUMAの集合写真,他大学との交流,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,1778,1000,,,,,全体を表示
+x-logo,assets/media/brand/x.svg,Xのロゴ,エンディング・旧試写版,https://about.x.com/en/who-we-are/brand-toolkit,X,公式ブランド素材,X,1200,1227,,,,,全体を表示
+qr-web-png,assets/media/qr/qr_web.png,公式サイトの支給QRコード,エンディング,制作担当者から提供,未確認,試写に使用,,315,315,,,,,全体を表示・読取先 https://sites.google.com/keio.jp/svrc/
+qr-x-png,assets/media/qr/qr_x.png,Xの支給QRコード,エンディング,制作担当者から提供,未確認,試写に使用,,252,252,,,,,全体を表示・読取先 https://x.com/sfcvr
