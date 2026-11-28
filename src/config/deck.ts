@@ -1,5 +1,5 @@
 import {endingCodes, exchangePhotos} from './assets';
-import {alliance, festival, location, opening} from './copy';
+import {festival, location, opening} from './copy';
 
 export const deckMeta = {
   title: 'SVRCのここがすごい！！',
@@ -17,9 +17,8 @@ export const overviewSlide = {
     'たまにVRコンテンツの制作 / 開発',
   ],
   mapLegend: [
-    {token: 'keioRed' as const, label: 'クラブハウス棟（Φ館に部室）'},
-    {token: 'keioYellow' as const, label: '大学施設'},
-    {token: 'keioBlue' as const, label: '鴨池'},
+    {token: 'keioRed' as const, label: '赤い建物：クラブハウス棟（Φ館に部室）', primary: true},
+    {token: 'keioYellow' as const, label: '大学施設', primary: false},
   ],
 } as const;
 
@@ -62,31 +61,73 @@ export const exchangeIntroSlide = {
     {university: '早稲田大学', group: '早稲田大学VTuber研究会XR部', accent: 'charcoal' as const},
     {university: '大和大学', group: '大和大学 VRチーム', accent: 'keioBlue' as const},
   ],
-  attributionChannel: '大和大学の紹介動画（参考）：大和大学【公式】Yamato Univ.',
-  attributionWork: '『西大和学園グループ「大和大学」』',
-  attributionUrl: 'https://youtu.be/xOat666hR10',
+  yamatoThumbnail: {
+    file: 'pictures/meetings/yamato-univ-thumbnail.jpg',
+    alt: '大和大学公式YouTube動画サムネイル「東の早慶 西の大和 をめざします」',
+    creditChannel: '出典：大和大学【公式】Yamato Univ.『西大和学園グループ「大和大学」』',
+    creditUrl: 'https://youtu.be/xOat666hR10',
+  },
   heroPhoto: {
     ...exchangePhotos.yamato.group,
-    caption: '早慶・大和交流会の集合写真（制作担当者提供）',
+    caption: '早慶・大和交流会の集合写真',
   },
 } as const;
 
 export const exchangeTeamsSlide = {
   kicker: '他大学との交流',
   heading: 'バーチャル早慶(+α)戦！',
-  lead: 'チームは毎回シャッフル。2大学の混成になるように編成。',
+  lead: '3大学を試合ごとに組み替え、全3試合を2大学混成チームで実施。',
   universities: [
-    {name: '慶應', group: 'SVRC', accent: 'keioRed' as const},
-    {name: '早稲田 / 他大学', group: '交流参加団体', accent: 'keioBlue' as const},
+    {id: 'keio' as const, name: '慶應', group: 'SVRC', accent: 'keioRed' as const},
+    {id: 'waseda' as const, name: '早稲田', group: 'VTuber研究会XR部', accent: 'charcoal' as const},
+    {id: 'yamato' as const, name: '大和', group: 'VRチーム', accent: 'keioBlue' as const},
+  ],
+  matches: [
+    {
+      round: '第1試合',
+      splitNote: '大和をA・Bに分割',
+      left: [
+        {label: '慶應', accent: 'keioRed' as const},
+        {label: '大和A', accent: 'keioBlue' as const},
+      ],
+      right: [
+        {label: '早稲田', accent: 'charcoal' as const},
+        {label: '大和B', accent: 'keioBlue' as const},
+      ],
+    },
+    {
+      round: '第2試合',
+      splitNote: '慶應をA・Bに分割',
+      left: [
+        {label: '早稲田', accent: 'charcoal' as const},
+        {label: '慶應A', accent: 'keioRed' as const},
+      ],
+      right: [
+        {label: '大和', accent: 'keioBlue' as const},
+        {label: '慶應B', accent: 'keioRed' as const},
+      ],
+    },
+    {
+      round: '第3試合',
+      splitNote: '早稲田をA・Bに分割',
+      left: [
+        {label: '大和', accent: 'keioBlue' as const},
+        {label: '早稲田A', accent: 'charcoal' as const},
+      ],
+      right: [
+        {label: '慶應', accent: 'keioRed' as const},
+        {label: '早稲田B', accent: 'charcoal' as const},
+      ],
+    },
   ],
   points: [
     {
-      label: 'チームは毎回シャッフル',
-      detailLines: ['固定の大学対抗にせず、', '毎回メンバーを入れ替えて編成'] as const,
+      label: '1大学をA・Bに分けて編成',
+      detailLines: ['毎試合1大学をA・Bに分け、', '残り2大学と1組ずつ組み合わせる'] as const,
     },
     {
-      label: '2大学の混成チーム',
-      detailLines: ['異なる大学のメンバーが', '同じチームになるように組み合わせ'] as const,
+      label: '3試合ですべての組み合わせを実現',
+      detailLines: ['A・Bに分かれる大学を試合ごとに交代し、', 'どの大学同士でも同じチームになれる'] as const,
     },
   ],
 } as const;
@@ -94,17 +135,11 @@ export const exchangeTeamsSlide = {
 export const exchangeGallerySlide = {
   kicker: '他大学との交流',
   heading: 'バーチャル早慶(+α)戦！',
-  primary: {
-    file: 'pictures/meetings/sokei-yamato-game.png',
-    label: '交流会のクイズ企画',
-  },
-  talks: [
+  photos: [
+    {file: 'pictures/meetings/sokei-yamato-game.png', label: '交流会のクイズ企画'},
+    {file: exchangePhotos.waseda.group.file, label: '早慶交流会'},
     {file: exchangePhotos.waseda.talk.file, label: '早稲田大学VTuber研究会XR部の発表'},
     {file: exchangePhotos.yamato.talk.file, label: '大和大学 VRチームの発表'},
-  ],
-  secondary: [
-    {file: exchangePhotos.waseda.group.file, label: '早慶交流会'},
-    {file: exchangePhotos.numa.file, label: `${alliance.name}（${alliance.abbreviation}）`},
   ],
 } as const;
 

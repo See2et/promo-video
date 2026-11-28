@@ -7,7 +7,7 @@ import {CampusMap} from '../components/CampusMap';
 import {ltShots} from '../config/assets';
 import {mapCredits} from '../config/copy';
 import {colors, layout} from '../config/design';
-import {campusFocus, campusZoom, mapCenter, wideZoom} from '../config/map';
+import {campusFocus, campusProjection, campusZoom, clubRoomBuilding, mapCenter, mapView, wideZoom} from '../config/map';
 import {ease} from '../config/motion';
 import {video} from '../config/timeline';
 import {FestivalGallery} from '../scenes/Festival';
@@ -17,7 +17,9 @@ import type {SlideVisual} from './types';
 
 export type SlideVisualProps = {paused?: boolean};
 
-const campusEntranceFrames = 180;
+const campusSettleFrame = 178;
+const campusCalloutFadeFrames = 18;
+const campusEntranceFrames = campusSettleFrame + campusCalloutFadeFrames + 2;
 const endingEntranceFrames = 48;
 const ltWidth = 1008;
 
@@ -65,16 +67,66 @@ function CampusEntrance(_props: SlideVisualProps) {
     extrapolateRight: 'clamp',
     easing: Easing.inOut(Easing.sin),
   });
-  const yaw = interpolate(frame, [96, 178], [0, -32], {
+  const yaw = interpolate(frame, [96, campusSettleFrame], [0, -32], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.inOut(Easing.sin),
   });
   const center = {x: mapCenter.x + 28, y: mapCenter.y + 18};
+  const calloutOpacity = ease(frame, campusSettleFrame, campusCalloutFadeFrames);
+  const {project} = campusProjection(zoom, yaw, pitch, campusFocus, center);
+  const [clubX, clubY] = project(clubRoomBuilding.x, clubRoomBuilding.y, clubRoomBuilding.height);
 
   return <AbsoluteFill style={{background: colors.paper}}>
     <CampusMap zoom={zoom} yaw={yaw} pitch={pitch} detail={detail} streets={streets}
-      focus={campusFocus} center={center}/>
+      focus={campusFocus} center={center}
+      overlay={() => calloutOpacity > 0 ? <div style={{
+        position: 'absolute',
+        inset: 0,
+        opacity: calloutOpacity,
+        pointerEvents: 'none',
+      }}>
+        <svg width={mapView.width} height={mapView.height} style={{position: 'absolute', inset: 0}}>
+          <polyline
+            points={`${clubX},${clubY} ${clubX + 58},${clubY - 82} ${clubX + 86},${clubY - 82}`}
+            fill="none"
+            stroke={colors.paper}
+            strokeWidth={7}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          <polyline
+            points={`${clubX},${clubY} ${clubX + 58},${clubY - 82} ${clubX + 86},${clubY - 82}`}
+            fill="none"
+            stroke={colors.keioRed}
+            strokeWidth={3.5}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          <circle cx={clubX} cy={clubY} r={16} fill="none" stroke={colors.keioRed} strokeWidth={3} opacity={0.45}/>
+          <circle cx={clubX} cy={clubY} r={8} fill={colors.keioRed} stroke={colors.paper} strokeWidth={3}/>
+        </svg>
+        <div
+          data-clubroom-callout="true"
+          style={{
+            position: 'absolute',
+            left: clubX + 84,
+            top: clubY - 110,
+            padding: '10px 20px',
+            background: colors.keioRed,
+            color: colors.paper,
+            border: `3px solid ${colors.paper}`,
+            boxShadow: '0 6px 20px rgba(20, 20, 20, 0.22)',
+            fontSize: 28,
+            fontWeight: 800,
+            lineHeight: 1.2,
+            letterSpacing: '0.01em',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          SVRC 部室（Φ館）
+        </div>
+      </div> : null}/>
     <AbsoluteFill style={{
       background: colors.paper,
       clipPath: 'polygon(0 0, 900px 0, 816px 100%, 0 100%)',

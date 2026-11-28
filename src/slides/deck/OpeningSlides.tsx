@@ -31,7 +31,10 @@ export function OverviewSlide(_props: SlideContentProps) {
         </li>)}
       </ul>
       <div className="slide-overview__legend" aria-label="キャンパスマップ凡例">
-        {overviewSlide.mapLegend.map(item => <span key={item.label} className="slide-overview__legend-item">
+        {overviewSlide.mapLegend.map(item => <span
+          key={item.label}
+          className={`slide-overview__legend-item${item.primary ? ' slide-overview__legend-item--primary' : ''}`}
+        >
           <span className="slide-overview__swatch" style={{background: colors[item.token]}} aria-hidden="true"/>
           {item.label}
         </span>)}
