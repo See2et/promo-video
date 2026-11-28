@@ -3,6 +3,7 @@ import {layout} from './design';
 import {Easing, interpolate} from 'remotion';
 
 export const timing = {reveal: 24, reflow: 48, festivalLead: 40};
+export const campusCameraEndFrame = 474;
 export const ease = (frame: number, start: number, duration: number) =>
   interpolate(frame, [start, start + duration], [0, 1], {
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic),
@@ -23,7 +24,7 @@ export function mapCamera(frame: number, outward: boolean) {
     easing: Easing.bezier(0.13, 0, 0.79, 1),
   });
   // Carry the orbit into one dolly and pan, using the same clock on either side of 11s.
-  const focusMove = Easing.inOut(Easing.sin)(interpolate(frame, [320, 474], [0, 1], {
+  const focusMove = Easing.inOut(Easing.sin)(interpolate(frame, [320, campusCameraEndFrame], [0, 1], {
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
   }));
   const center = {x: mapCenter.x - 102 * focusMove, y: mapCenter.y - 254 * focusMove};

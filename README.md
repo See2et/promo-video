@@ -2,6 +2,27 @@
 
 慶應義塾大学湘南藤沢キャンパスのVRサークル、SVRCの活動を紹介するサイネージ映像。Remotion・React・TypeScriptで編集する。通し版は1920 × 1080、60 fps、60秒。上映・再利用の確認状況は[素材台帳](assets/inventory.csv)に記録している。
 
+## XRKaigi発表
+
+「SVRCのここがすごい！！」は、12枚のスライドを手動で送る7分間の発表用モード。地図、七夕祭の写真、LT会の録画は、サイネージ映像と同じ部品を `@remotion/player` で再生する。60秒の映像の構成と仕様は [guidelines/](guidelines/) を参照。
+
+```sh
+pnpm dev
+pnpm check
+pnpm test
+```
+
+`pnpm dev` が表示するURLを開く。→、Space、Page Downで進み、←、Page Upで戻る。HomeとEndで最初と最後に移動し、Fで全画面に切り替える。URLの末尾に `#1` から `#12` を付けると、そのスライドを直接開ける。
+
+発表者の画面ではURLに `?presenter=1` を付ける。「投影用ウィンドウを開く」を押し、開いたウィンドウを投影先へ移す。発表者画面でスライドを送ると、同じブラウザーの投影画面にも反映される。
+
+| コマンド | 出力と確認方法 |
+| --- | --- |
+| `pnpm build` | `dist/` に出力する。`pnpm preview` で配信し、投影画面と発表者画面を確認できる。 |
+| `pnpm build:single` | `dist-single/index.html` だけをブラウザーで開けば、ネット接続なしで再生できる。投影用の操作ボタンとキーボードでスライドを送り、発表者画面を使う場合は標準ビルドを選ぶ。 |
+
+単一HTMLの書き出しには、写真の縮小に使う `libwebp` 対応のFFmpegが必要。現段階は仮スライドで、LT録画は内部試写用。上映や配布の前に、素材台帳に記載した公開範囲を制作担当者に確認する。
+
 ## Studioで開く
 
 リポジトリ直下で実行する。Node.jsは `.node-version`、pnpmは `package.json` のバージョンを使う。初回は `fnm install` でNode.jsを用意し、pnpmがなければ `fnm use` のあとに `npm install --global pnpm@11.22.0` を実行する。

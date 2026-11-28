@@ -19,6 +19,12 @@ const chapters = scenes.filter((scene): scene is Scene & {id: FestivalId} => isF
 export const festivalStart = chapters[0].from;
 export const festivalDuration = chapters.reduce((sum, scene) => sum + scene.duration, 0);
 
+export function FestivalGallery({frame, duration, loop}: {frame: number; duration: number; loop?: boolean}) {
+  return <ScrollingPhotoGrid photos={photos} columns="1fr 380px" rows={rowHeights}
+    areas='"experience experience" "welcome cover" "register cover" "posters posters" "devices devices"'
+    {...{frame, duration, loop}}/>;
+}
+
 export function FestivalScene() {
   const introFrame = useCurrentFrame();
   const frame = introFrame - timing.festivalLead;
@@ -28,9 +34,7 @@ export function FestivalScene() {
     clipPath: `inset(${festivalWipeTop(introFrame)}px 0 0)`, opacity: ease(introFrame, 0, 8)}}>
     <AbsoluteFill style={{opacity: ease(introFrame, 22, 18)}}>
       <Bamboo/>
-      <ScrollingPhotoGrid photos={photos} columns="1fr 380px" rows={rowHeights}
-        areas='"experience experience" "welcome cover" "register cover" "posters posters" "devices devices"'
-        frame={frame} duration={festivalDuration}/>
+      <FestivalGallery frame={frame} duration={festivalDuration}/>
       <div style={{position: 'absolute', left: 1134, right: 78, top: 272}}>
         <div style={{fontSize: 42, fontWeight: 600}}>{festival.context}</div>
         <div style={{fontSize: 154, fontWeight: 900, letterSpacing: '-0.045em', lineHeight: 1.13}}>{festival.name}</div>

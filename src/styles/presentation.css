@@ -1,0 +1,144 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--deck-font), sans-serif;
+}
+
+button {
+  font: inherit;
+  padding: 0.4rem 0.75rem;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.audience {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--ink);
+}
+
+.stage-fit,
+.presenter-current:fullscreen {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background: var(--ink);
+}
+
+.stage-fit > .slide-stage,
+.presenter-current:fullscreen > .slide-stage {
+  width: min(100cqw, 100cqh * 16 / 9);
+}
+
+.slide-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.slide-stage--dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.slide-player {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.slide-placeholder {
+  position: absolute;
+  left: 5%;
+  right: 7%;
+  top: 31%;
+}
+
+.slide-placeholder--campus {
+  right: 63%;
+}
+
+.slide-placeholder--tanabata,
+.slide-placeholder--lt {
+  left: 59%;
+}
+
+.slide-placeholder h1 {
+  margin: 0 0 1.1cqw;
+  font-size: 4.2cqw;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.slide-placeholder small {
+  font-size: 1.6cqw;
+}
+
+.slide-progress {
+  position: absolute;
+  inset: 0 auto auto 0;
+  height: 0.42cqw;
+}
+
+.slide-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.audience-actions {
+  justify-content: center;
+  padding: 0.5rem;
+  background: var(--light-gray);
+}
+
+.presenter {
+  max-width: 1600px;
+  padding: 1.25rem;
+  margin-inline: auto;
+}
+
+.presenter-timer,
+.presenter-previews {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.presenter-previews {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.presenter-previews h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.timer-value {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.timer-value--overtime {
+  color: var(--red);
+}
