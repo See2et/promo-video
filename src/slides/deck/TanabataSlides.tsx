@@ -9,9 +9,7 @@ export function TanabataExpoSlide(_props: SlideContentProps) {
       <ul className="slide-tanabata__pillars">
         {tanabataExpoSlide.pillars.map(pillar => <li key={pillar.label} className="slide-tanabata__pillar">
           <h2 className="slide-tanabata__pillar-title">{pillar.label}</h2>
-          <p className="slide-tanabata__pillar-detail">
-            {pillar.detailLines.map(line => <span key={line} className="slide-line-block">{line}</span>)}
-          </p>
+          <p className="slide-tanabata__pillar-detail">{pillar.keyword}</p>
         </li>)}
       </ul>
     </div>

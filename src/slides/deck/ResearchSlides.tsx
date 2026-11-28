@@ -58,15 +58,10 @@ export function ResearchVisionSlide(_props: SlideContentProps) {
 export function ResearchLtSlide(_props: SlideContentProps) {
   return <section className="slide-body slide-split-right slide-lt">
     <div className="slide-split-right__content slide-enter">
-      <p className="slide-kicker slide-lt__kicker">{researchLtSlide.kicker}</p>
       <h1 className="slide-split-right__heading">{researchLtSlide.heading}</h1>
-      <p className="slide-lt__lead">
-        {researchLtSlide.leadLines.map(line => <span key={line} className="slide-line-block">{line}</span>)}
-      </p>
-      <ul className="slide-lt__points">
-        {researchLtSlide.points.map(point => <li key={point.label} className="slide-lt__point">
-          <h2>{point.label}</h2>
-          <p>{point.detailLines.map(line => <span key={line} className="slide-line-block">{line}</span>)}</p>
+      <ul className="slide-lt__keywords">
+        {researchLtSlide.keywords.map(keyword => <li key={keyword} className="slide-lt__keyword">
+          {keyword}
         </li>)}
       </ul>
     </div>

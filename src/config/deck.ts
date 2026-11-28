@@ -28,15 +28,15 @@ export const tanabataExpoSlide = {
   pillars: [
     {
       label: 'VR体験会',
-      detailLines: ['無料のVR体験、', '有料のフルトラ体験を実施'] as const,
+      keyword: '無料VR体験 ／ 有料フルトラ体験',
     },
     {
       label: '会誌の刊行・頒布',
-      detailLines: ['2026年に初刊行。', 'アバターから研究まで、全24ページ。'] as const,
+      keyword: '2026年初刊行・全24ページ',
     },
     {
       label: '技術・制作展示',
-      detailLines: ['ポスター発表、', '開発成果物やVRデバイスの展示'] as const,
+      keyword: 'ポスター・開発成果物・VRデバイス',
     },
   ],
 } as const;
@@ -55,7 +55,6 @@ export const tanabataMetricsSlide = {
 export const exchangeIntroSlide = {
   kicker: '他大学との交流',
   heading: 'バーチャル早慶(+大和)戦！',
-  lead: '早稲田大学・大和大学のVR団体と、VRChat上で合同交流会を開催。',
   groups: [
     {university: '慶應義塾大学', group: 'SVRC', accent: 'keioRed' as const},
     {university: '早稲田大学', group: '早稲田大学VTuber研究会XR部', accent: 'charcoal' as const},
@@ -76,7 +75,6 @@ export const exchangeIntroSlide = {
 export const exchangeTeamsSlide = {
   kicker: '他大学との交流',
   heading: 'バーチャル早慶(+α)戦！',
-  lead: '3大学を試合ごとに組み替え、全3試合を2大学混成チームで実施。',
   universities: [
     {id: 'keio' as const, name: '慶應', group: 'SVRC', accent: 'keioRed' as const},
     {id: 'waseda' as const, name: '早稲田', group: 'VTuber研究会XR部', accent: 'charcoal' as const},
@@ -85,59 +83,57 @@ export const exchangeTeamsSlide = {
   matches: [
     {
       round: '第1試合',
-      splitNote: '大和をA・Bに分割',
+      split: {label: '大和', accent: 'keioBlue' as const},
       left: [
         {label: '慶應', accent: 'keioRed' as const},
-        {label: '大和A', accent: 'keioBlue' as const},
+        {label: '大和A', accent: 'keioBlue' as const, isSplit: true},
       ],
       right: [
         {label: '早稲田', accent: 'charcoal' as const},
-        {label: '大和B', accent: 'keioBlue' as const},
+        {label: '大和B', accent: 'keioBlue' as const, isSplit: true},
       ],
     },
     {
       round: '第2試合',
-      splitNote: '慶應をA・Bに分割',
+      split: {label: '慶應', accent: 'keioRed' as const},
       left: [
         {label: '早稲田', accent: 'charcoal' as const},
-        {label: '慶應A', accent: 'keioRed' as const},
+        {label: '慶應A', accent: 'keioRed' as const, isSplit: true},
       ],
       right: [
         {label: '大和', accent: 'keioBlue' as const},
-        {label: '慶應B', accent: 'keioRed' as const},
+        {label: '慶應B', accent: 'keioRed' as const, isSplit: true},
       ],
     },
     {
       round: '第3試合',
-      splitNote: '早稲田をA・Bに分割',
+      split: {label: '早稲田', accent: 'charcoal' as const},
       left: [
         {label: '大和', accent: 'keioBlue' as const},
-        {label: '早稲田A', accent: 'charcoal' as const},
+        {label: '早稲田A', accent: 'charcoal' as const, isSplit: true},
       ],
       right: [
         {label: '慶應', accent: 'keioRed' as const},
-        {label: '早稲田B', accent: 'charcoal' as const},
+        {label: '早稲田B', accent: 'charcoal' as const, isSplit: true},
       ],
     },
   ],
-  points: [
-    {
-      label: '1大学をA・Bに分けて編成',
-      detailLines: ['毎試合1大学をA・Bに分け、', '残り2大学と1組ずつ組み合わせる'] as const,
-    },
-    {
-      label: '3試合ですべての組み合わせを実現',
-      detailLines: ['A・Bに分かれる大学を試合ごとに交代し、', 'どの大学同士でも同じチームになれる'] as const,
-    },
-  ],
+  hooks: [
+    '毎試合 1大学を A・B に分割',
+    '2大学混成チームで対戦',
+    '全3試合で全ペアを実現',
+  ] as const,
 } as const;
 
 export const exchangeGallerySlide = {
   kicker: '他大学との交流',
   heading: 'バーチャル早慶(+α)戦！',
+  anchor: {
+    file: 'pictures/meetings/sokei-yamato-thumb.jpg',
+    label: '早稲田 × 慶應 × 大和大学 VRChat交流会',
+  },
   photos: [
     {file: 'pictures/meetings/sokei-yamato-game.png', label: '交流会のクイズ企画'},
-    {file: exchangePhotos.waseda.group.file, label: '早慶交流会'},
     {file: exchangePhotos.waseda.talk.file, label: '早稲田大学VTuber研究会XR部の発表'},
     {file: exchangePhotos.yamato.talk.file, label: '大和大学 VRチームの発表'},
   ],
@@ -162,66 +158,54 @@ export const researchVisionSlide = {
 } as const;
 
 export const researchLtSlide = {
-  kicker: '研究「も」できるコミュニティを目指して！',
   heading: 'できたよ報告LT会',
-  leadLines: [
-    'ワールドやアバターなどの制作・開発の進捗を',
-    '会員同士で共有する新しいLT会。',
+  keywords: [
+    '制作・開発の進捗共有',
+    'ワールド・アバター制作',
+    'フェイスガスケット試作',
   ] as const,
-  points: [
-    {
-      label: '会員同士の技術共有',
-      detailLines: [
-        'フェイスガスケットの試作や',
-        'ワールド・アバター制作などを持ち寄って発表',
-      ] as const,
-    },
-  ],
 } as const;
 
 export const multilingualSlide = {
   heading: '留学生の加入による多言語交流の広がり',
-  languages: ['日本語', 'English', '中文'] as const,
-  channels: [
-    {
-      name: '対面・VRChat',
-      accent: 'keioBlue' as const,
-      points: [
-        '基本は日本語',
-        '必要に応じて英語で補足・説明',
-        '中国語を交流しながら学ぶ',
-      ],
-    },
-    {
-      name: 'Discord',
-      accent: 'charcoal' as const,
-      points: [
-        '基本は日本語',
-        '留学生は主に英語で投稿し、他の部員も英語で返信',
-      ],
-    },
-  ],
+  languages: [
+    {label: '日本語', accent: 'ink' as const},
+    {label: 'English', accent: 'keioBlue' as const},
+    {label: '中文', accent: 'keioRed' as const},
+  ] as const,
+  conversation: {
+    name: '対面・VRChat',
+    bubbles: [
+      {lang: '日本語', accent: 'ink' as const, role: '基本の会話', side: 'left' as const},
+      {lang: 'English', accent: 'keioBlue' as const, role: '必要に応じて補足・説明', side: 'right' as const},
+      {lang: '中文', accent: 'keioRed' as const, role: '交流しながら学ぶ', side: 'left' as const},
+    ],
+  },
+  discord: {
+    name: 'Discord',
+    posts: [
+      {lang: '日本語', accent: 'ink' as const, actor: '基本', text: '日本語でやりとり', isReply: false},
+      {lang: 'English', accent: 'keioBlue' as const, actor: '留学生', text: '主に英語で投稿', isReply: false},
+      {lang: 'English', accent: 'keioBlue' as const, actor: '他の部員', text: '英語で返信', isReply: true},
+    ],
+  },
   outlookLabel: '今後の展望',
-  outlookItems: [
+  outlookOrigin: 'SVRC',
+  outlookTargets: [
     '他の国・言語話者の会員を増やす',
     '中国など海外大学との交流',
-  ],
+  ] as const,
 } as const;
 
 export const vkasaiSlide = {
   heading: '「V化祭2027」に出展します！',
-  overview: [
-    {label: '開催日', valueLines: ['2027年3月12日（金）・13日（土）'] as const},
-    {label: '会場', valueLines: ['VRChat（参加費無料）', '空港をモチーフにした会場'] as const},
-    {label: 'テーマ', valueLines: ['「Back to the VR」'] as const},
-    {label: '主催', valueLines: ['NUMA（全日本大学メタバース連盟）', 'JVSL（日本仮想学生連盟）'] as const},
-  ],
+  poster: {
+    file: 'pictures/vkasai-2027-poster.jpg',
+    alt: 'V化祭2027 公式ポスター（2027年3月12日・13日開催、Back to the VR、NUMA・JVSL主催）',
+  },
   callHeadline: 'みなさんも出展しませんか？',
-  recruitmentStart: '出展団体募集：2026年12月1日（火）開始',
-  recruitmentSchedule: '1次募集 12/1–12/15　／　2次募集（抽選枠） 12/19–12/26',
-  formats: '出展形式：免税店・神輿カート・ポスター／動画・LT',
-  templateNote: '免税店・神輿カートはテンプレートを用意（学生中心の団体・個人対象）',
-  officialX: '公式X：@vkasai_official',
+  recruitmentStart: '2026年12月1日 募集開始',
+  officialX: '@vkasai_official',
 } as const;
 
 export const endingSlide = {

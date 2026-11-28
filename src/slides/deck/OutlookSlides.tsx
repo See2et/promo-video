@@ -9,50 +9,96 @@ export function MultilingualSlide(_props: SlideContentProps) {
   return <section className="slide-body slide-standard slide-multilingual">
     <SlideHeader title={multilingualSlide.heading}/>
     <div className="slide-multilingual__langs slide-enter slide-enter--delay-1" aria-label="使用言語">
-      {multilingualSlide.languages.map(lang => <span key={lang} className="slide-multilingual__lang">{lang}</span>)}
+      {multilingualSlide.languages.map(lang => <span
+        key={lang.label}
+        className="slide-multilingual__lang"
+        style={{background: colors[lang.accent]}}
+      >{lang.label}</span>)}
     </div>
-    <div className="slide-multilingual__channels slide-enter slide-enter--delay-1">
-      {multilingualSlide.channels.map(channel => <article key={channel.name} className="slide-multilingual__column"
-        style={{borderTopColor: colors[channel.accent]}}>
-        <div className="slide-multilingual__col-head">
-          <h2>{channel.name}</h2>
+
+    <div className="slide-multilingual__spaces slide-enter slide-enter--delay-1">
+      <article className="slide-multilingual__card slide-multilingual__card--conv" aria-label="対面・VRChatでの言語の使われ方">
+        <header className="slide-multilingual__card-head">
+          <h2>{multilingualSlide.conversation.name}</h2>
+        </header>
+        <div className="slide-multilingual__bubbles">
+          {multilingualSlide.conversation.bubbles.map(b => <div
+            key={b.lang}
+            className={`slide-multilingual__bubble-row slide-multilingual__bubble-row--${b.side}`}
+          >
+            <div className="slide-multilingual__bubble" style={{borderColor: colors[b.accent]}}>
+              <span className="slide-multilingual__tag" style={{background: colors[b.accent]}}>{b.lang}</span>
+              <span className="slide-multilingual__bubble-role">{b.role}</span>
+            </div>
+          </div>)}
         </div>
-        <ul className="slide-multilingual__list">
-          {channel.points.map(text => <li key={text}>{text}</li>)}
-        </ul>
-      </article>)}
+      </article>
+
+      <article className="slide-multilingual__card slide-multilingual__card--discord" aria-label="Discordでの言語の使われ方">
+        <header className="slide-multilingual__card-head slide-multilingual__card-head--discord">
+          <span className="slide-multilingual__hash" aria-hidden="true">#</span>
+          <h2>{multilingualSlide.discord.name}</h2>
+        </header>
+        <div className="slide-multilingual__thread">
+          {multilingualSlide.discord.posts.map((post, idx) => <div
+            key={`${post.actor}-${idx}`}
+            className={`slide-multilingual__post${post.isReply ? ' slide-multilingual__post--reply' : ''}`}
+          >
+            {post.isReply && <span className="slide-multilingual__reply-line" aria-hidden="true"/>}
+            <span className="slide-multilingual__avatar" style={{background: colors[post.accent]}} aria-hidden="true"/>
+            <div className="slide-multilingual__post-body">
+              <div className="slide-multilingual__post-meta">
+                <span className="slide-multilingual__post-actor">{post.actor}</span>
+                <span className="slide-multilingual__tag slide-multilingual__tag--sm" style={{background: colors[post.accent]}}>
+                  {post.lang}
+                </span>
+              </div>
+              <p className="slide-multilingual__post-text">{post.text}</p>
+            </div>
+          </div>)}
+        </div>
+      </article>
     </div>
-    <aside className="slide-multilingual__outlook slide-enter slide-enter--delay-2">
-      <span className="slide-multilingual__outlook-label">{multilingualSlide.outlookLabel}</span>
-      <ul className="slide-multilingual__outlook-list">
-        {multilingualSlide.outlookItems.map(item => <li key={item}>{item}</li>)}
+
+    <aside className="slide-multilingual__outlook slide-enter slide-enter--delay-2" aria-label="今後の展望">
+      <div className="slide-multilingual__outlook-left">
+        <span className="slide-multilingual__outlook-label">{multilingualSlide.outlookLabel}</span>
+        <span className="slide-multilingual__outlook-hub">{multilingualSlide.outlookOrigin}</span>
+      </div>
+      <svg viewBox="0 0 180 120" className="slide-multilingual__expand-svg" aria-hidden="true">
+        <circle cx="24" cy="60" r="10" fill={colors.keioYellow}/>
+        <path d="M40 60 L152 28" stroke={colors.keioYellow} strokeWidth="4" fill="none"/>
+        <polygon points="164,25 144,21 149,38" fill={colors.keioYellow}/>
+        <path d="M40 60 L152 92" stroke={colors.keioYellow} strokeWidth="4" fill="none"/>
+        <polygon points="164,95 149,82 144,99" fill={colors.keioYellow}/>
+        <path d="M52 34 A36 36 0 0 1 52 86" stroke={colors.gray} strokeWidth="2.5" fill="none" strokeDasharray="5 5"/>
+        <path d="M74 20 A56 56 0 0 1 74 100" stroke={colors.gray} strokeWidth="2.5" fill="none" strokeDasharray="5 5"/>
+      </svg>
+      <ul className="slide-multilingual__outlook-targets">
+        {multilingualSlide.outlookTargets.map(target => <li key={target} className="slide-multilingual__outlook-target">
+          {target}
+        </li>)}
       </ul>
     </aside>
   </section>;
 }
 
 export function VkasaiSlide(_props: SlideContentProps) {
-  return <section className="slide-body slide-standard slide-vkasai">
-    <div className="slide-vkasai__top slide-enter">
+  return <section className="slide-body slide-vkasai">
+    <figure className="slide-vkasai__poster slide-enter">
+      <SlideImage
+        file={vkasaiSlide.poster.file}
+        alt={vkasaiSlide.poster.alt}
+        className="slide-vkasai__poster-img"
+      />
+    </figure>
+    <div className="slide-vkasai__companion slide-enter slide-enter--delay-1">
       <div className="slide-vkasai__accent-bar" aria-hidden="true"/>
       <h1 className="slide-vkasai__heading">{vkasaiSlide.heading}</h1>
-    </div>
-    <div className="slide-vkasai__grid">
-      <dl className="slide-vkasai__overview slide-enter slide-enter--delay-1">
-        {vkasaiSlide.overview.map(item => <div key={item.label} className="slide-vkasai__row">
-          <dt className="slide-vkasai__label">{item.label}</dt>
-          <dd className="slide-vkasai__value">
-            {item.valueLines.map(line => <span key={line} className="slide-line-block">{line}</span>)}
-          </dd>
-        </div>)}
-      </dl>
       <aside className="slide-vkasai__cta slide-enter slide-enter--delay-2">
         <h2 className="slide-vkasai__cta-heading">{vkasaiSlide.callHeadline}</h2>
-        <p className="slide-vkasai__cta-lead">{vkasaiSlide.recruitmentStart}</p>
-        <p className="slide-vkasai__cta-meta">{vkasaiSlide.recruitmentSchedule}</p>
         <div className="slide-vkasai__cta-divider" aria-hidden="true"/>
-        <p className="slide-vkasai__cta-formats">{vkasaiSlide.formats}</p>
-        <p className="slide-vkasai__cta-note">{vkasaiSlide.templateNote}</p>
+        <p className="slide-vkasai__cta-date">{vkasaiSlide.recruitmentStart}</p>
         <p className="slide-vkasai__cta-x">{vkasaiSlide.officialX}</p>
       </aside>
     </div>
