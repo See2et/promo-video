@@ -6,8 +6,8 @@ export function BrandMark({dark, style}: {dark: boolean; style: CSSProperties}) 
   const outlineId = useId();
   return <svg viewBox="0 0 210 210" style={style} fill={dark ? colors.paper : colors.ink}>
     {!dark && <defs>
-      <filter id={outlineId} x="-5%" y="-12%" width="110%" height="124%">
-        <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="outline"/>
+      <filter id={outlineId} x="-8%" y="-14%" width="116%" height="128%">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="3.6" result="outline"/>
         <feFlood floodColor={colors.paper}/>
         <feComposite in2="outline" operator="in"/>
         <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
