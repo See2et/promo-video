@@ -1,10 +1,19 @@
-import type {CSSProperties} from 'react';
+import {useId, type CSSProperties} from 'react';
 import {colors} from '../config/design';
 
 // The supplied light and dark SVGs share the same paths and transforms.
 export function BrandMark({dark, style}: {dark: boolean; style: CSSProperties}) {
+  const outlineId = useId();
   return <svg viewBox="0 0 210 210" style={style} fill={dark ? colors.paper : colors.ink}>
-    <g>
+    {!dark && <defs>
+      <filter id={outlineId} x="-5%" y="-12%" width="110%" height="124%">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="outline"/>
+        <feFlood floodColor={colors.paper}/>
+        <feComposite in2="outline" operator="in"/>
+        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>}
+    <g filter={dark ? undefined : `url(#${outlineId})`}>
       <g>
         <path d="m 92.920212,112.73993 q -0.979096,4.82796 -5.773288,4.82796 H 71.245063 q -4.76043,0 -3.781335,-4.82796 l 2.498382,-12.59319 h 7.900288 l -2.160763,10.77005 h 9.655908 L 87.450782,100.55188 74.621254,85.561591 q -1.418,-1.654334 -0.87781,-4.220239 l 2.329572,-11.749147 q 0.979096,-4.861715 5.739526,-4.861715 h 15.901862 q 4.794196,0 3.848856,4.794192 l -2.363332,11.81667 H 91.29964 l 1.991953,-9.959765 h -9.655908 l -1.924429,9.554622 12.86329,14.922766 q 1.384238,1.620572 0.844048,4.287765 z"/>
         <path d="m 135.08884,64.73049 -20.69605,52.90492 h -7.86653 l 0.47267,-52.90492 h 7.93405 l -1.35048,36.22653 q -0.23633,1.55305 -0.67523,4.5241 0.27009,-1.55305 1.08038,-4.5241 l 13.20091,-36.22653 z"/>

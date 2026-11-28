@@ -3,9 +3,9 @@ import {BrandMark} from './BrandMark';
 import {colors, layout} from '../config/design';
 import {durationInFrames, scenes, type Scene} from '../config/timeline';
 
-export function Logo({tone, backing = false}: Pick<Scene, 'tone'> & {backing?: boolean}) {
+export function Logo({tone}: Pick<Scene, 'tone'>) {
   return <BrandMark dark={tone === 'dark'} style={{position: 'absolute', right: layout.margin,
-    top: 60, width: layout.logo, height: layout.logo, background: backing ? colors.paper : undefined}}/>;
+    top: 60, width: layout.logo, height: layout.logo}}/>;
 }
 
 export function Progress({tone}: Pick<Scene, 'tone'>) {

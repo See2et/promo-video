@@ -41,12 +41,12 @@ export function Video() {
       durationInFrames={scene.duration}><SceneContent id={scene.id}/></Sequence>)}
     <Sequence from={festivalIntroStart} durationInFrames={timing.festivalLead + festivalDuration} name="七夕祭"><FestivalScene/></Sequence>
     {wiping ? <>
-      <AbsoluteFill style={{clipPath: `inset(0 0 ${video.height - wipeTop}px)`}}><Logo tone="light" backing/></AbsoluteFill>
+      <AbsoluteFill style={{clipPath: `inset(0 0 ${video.height - wipeTop}px)`}}><Logo tone="light"/></AbsoluteFill>
       <AbsoluteFill style={{clipPath: `inset(${wipeTop}px 0 0)`}}><Logo tone="dark"/></AbsoluteFill>
-    </> : active.id !== 'ending' && <Logo tone={tone} backing={active.id === 'location' || active.id === 'numa' || active.id === 'room'}/>}
+    </> : active.id !== 'ending' && <Logo tone={tone}/>}
     <Progress tone={tone}/>
     {active.id === 'title' && <TitleTransition>
-      <Logo tone="light" backing/>
+      <Logo tone="light"/>
       <Progress tone="light"/>
     </TitleTransition>}
   </AbsoluteFill>;
