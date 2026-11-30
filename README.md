@@ -4,7 +4,7 @@
 
 ## XRKaigi発表
 
-「SVRCのここがすごい！！」は、12枚のスライドを手動で送る7分間の発表用モード。地図、七夕祭の写真、LT会の録画は、サイネージ映像と同じ部品を `@remotion/player` で再生する。60秒の映像の構成と仕様は [guidelines/](guidelines/) を参照。
+「SVRCのここがすごい！！」は、11枚のスライドを手動で送る7分間の発表用モード。地図、七夕祭の写真、LT会の録画は、サイネージ映像と同じ部品を `@remotion/player` で再生する。60秒の映像の構成と仕様は [guidelines/](guidelines/) を参照。
 
 ```sh
 pnpm dev
@@ -12,7 +12,7 @@ pnpm check
 pnpm test
 ```
 
-`pnpm dev` が表示するURLを開く。→、Space、Page Downで進み、←、Page Upで戻る。HomeとEndで最初と最後に移動し、Fで全画面に切り替える。URLの末尾に `#1` から `#12` を付けると、そのスライドを直接開ける。
+`pnpm dev` が表示するURLを開く。→、Space、Page Downで進み、←、Page Upで戻る。HomeとEndで最初と最後に移動し、Fで全画面に切り替える。URLの末尾に `#1` から `#11` を付けると、そのスライドを直接開ける。
 
 発表者の画面ではURLに `?presenter=1` を付ける。「投影用ウィンドウを開く」を押し、開いたウィンドウを投影先へ移す。発表者画面でスライドを送ると、同じブラウザーの投影画面にも反映される。
 
@@ -21,7 +21,7 @@ pnpm test
 | `pnpm build` | `dist/` に出力する。`pnpm preview` で配信し、投影画面と発表者画面を確認できる。 |
 | `pnpm build:single` | `dist-single/index.html` だけをブラウザーで開けば、ネット接続なしで再生できる。投影用の操作ボタンとキーボードでスライドを送り、発表者画面を使う場合は標準ビルドを選ぶ。 |
 
-単一HTMLの書き出しには、写真の縮小に使う `libwebp` 対応のFFmpegが必要。スライド11（V化祭2027）の日程・テーマ・出展募集の概要は公開前のプレス下書きを参照して反映しているため、公式公開前の外部公開は行わない。LT録画は内部試写用のため、上映や配布の前に素材台帳に記載した公開範囲を制作担当者に確認する。
+単一HTMLの書き出しには、写真の縮小に使う `libwebp` 対応のFFmpegが必要。スライド10（V化祭2027）の日程・テーマ・出展募集の概要は公開済みのプレス記事（https://vr-lifemagazine.com/vkasai-2027/）を参照して反映している。LT録画は内部試写用のため、上映や配布の前に素材台帳に記載した公開範囲を制作担当者に確認する。
 
 公開条件を確認したうえで GitHub Pages の公開元を GitHub Actions に設定すると、`main` へのプッシュで標準ビルドが自動公開される。[投影画面](https://see2et.github.io/promo-video/)・[発表者画面](https://see2et.github.io/promo-video/?presenter=1)
 

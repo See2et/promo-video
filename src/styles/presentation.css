@@ -319,8 +319,8 @@ button:disabled {
 .slide-overview__content {
   position: absolute;
   left: calc(var(--u) * 96);
-  top: calc(var(--u) * 108);
-  width: calc(var(--u) * 720);
+  top: calc(var(--u) * 96);
+  width: calc(var(--u) * 710);
 }
 
 .slide-overview__eyebrow {
@@ -337,73 +337,27 @@ button:disabled {
 }
 
 .slide-overview__lead {
-  margin: calc(var(--u) * 34) 0 0;
+  margin: calc(var(--u) * 24) 0 0;
   font-size: calc(var(--u) * 38);
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 1.42;
   color: var(--ink);
 }
 
-.slide-overview__list {
-  margin: calc(var(--u) * 44) 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--u) * 28);
+.slide-overview__photos {
+  margin-top: calc(var(--u) * 28);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 16);
 }
 
-.slide-overview__item {
-  border-left: calc(var(--u) * 6) solid var(--keio-red);
-  padding-left: calc(var(--u) * 24);
+.slide-overview__photo {
+  aspect-ratio: 4 / 3;
 }
 
-.slide-overview__detail {
-  margin: 0;
-  font-size: calc(var(--u) * 34);
-  font-weight: 500;
-  line-height: 1.48;
-  color: var(--charcoal);
-}
-
-.slide-overview__legend {
-  margin-top: calc(var(--u) * 52);
-  padding-top: calc(var(--u) * 22);
-  border-top: calc(var(--u) * 2) solid var(--light-gray);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: calc(var(--u) * 14) calc(var(--u) * 24);
-  font-size: calc(var(--u) * 24);
-  font-weight: 600;
-  color: var(--charcoal);
-}
-
-.slide-overview__legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--u) * 10);
-}
-
-.slide-overview__legend-item--primary {
-  padding: calc(var(--u) * 8) calc(var(--u) * 16);
-  background: rgba(187, 48, 40, 0.08);
-  border: calc(var(--u) * 2.5) solid var(--keio-red);
-  color: var(--keio-red);
-  font-size: calc(var(--u) * 26);
-  font-weight: 800;
-}
-
-.slide-overview__swatch {
-  display: inline-block;
-  width: calc(var(--u) * 18);
-  height: calc(var(--u) * 18);
-  border: calc(var(--u) * 1.5) solid var(--ink);
-}
-
-.slide-overview__legend-item--primary .slide-overview__swatch {
-  width: calc(var(--u) * 22);
-  height: calc(var(--u) * 22);
+.slide-overview__photo--wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 1;
 }
 
 /* =========================
@@ -508,11 +462,24 @@ button:disabled {
 }
 
 /* =========================
-   Slide 5: Exchange Intro
+   Slide 5: Exchange Intro (4-Visual Background Grid)
    ========================= */
 
+.slide-exchange-intro {
+  padding: calc(var(--u) * 52) calc(var(--u) * 96) calc(var(--u) * 36);
+}
+
+.slide-exchange-intro .slide-kicker {
+  margin-bottom: calc(var(--u) * 6);
+  font-size: calc(var(--u) * 28);
+}
+
+.slide-exchange-intro .slide-heading {
+  font-size: calc(var(--u) * 64);
+}
+
 .slide-exchange-intro__groups {
-  margin: calc(var(--u) * 24) 0 0;
+  margin: calc(var(--u) * 14) 0 0;
   padding: 0;
   list-style: none;
   display: grid;
@@ -522,285 +489,66 @@ button:disabled {
 
 .slide-exchange-intro__group {
   border-left: calc(var(--u) * 8) solid var(--keio-blue);
-  padding: calc(var(--u) * 6) 0 calc(var(--u) * 6) calc(var(--u) * 18);
+  padding: calc(var(--u) * 4) 0 calc(var(--u) * 4) calc(var(--u) * 16);
   display: flex;
   flex-direction: column;
-  gap: calc(var(--u) * 4);
+  gap: calc(var(--u) * 2);
 }
 
 .slide-exchange-intro__uni {
-  font-size: calc(var(--u) * 28);
+  font-size: calc(var(--u) * 25);
   font-weight: 800;
   line-height: 1.2;
   white-space: nowrap;
 }
 
 .slide-exchange-intro__club {
-  font-size: calc(var(--u) * 22);
+  font-size: calc(var(--u) * 20);
   font-weight: 500;
   line-height: 1.25;
   color: var(--charcoal);
   white-space: nowrap;
 }
 
-.slide-exchange-intro__visuals {
-  margin: calc(var(--u) * 24) calc(var(--u) * -28) 0;
-  flex: 1;
+.slide-exchange-intro__grid {
+  margin: calc(var(--u) * 18) auto 0;
+  width: calc(var(--u) * 1296);
   display: grid;
-  grid-template-columns: calc(var(--u) * 768) minmax(0, 1fr);
-  gap: calc(var(--u) * 28);
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 18) calc(var(--u) * 36);
 }
 
-.slide-exchange-intro__thumb {
+.slide-exchange-intro__card {
   margin: 0;
 }
 
 .slide-exchange-intro__credit {
-  margin-top: calc(var(--u) * 10);
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--u) * 4);
-  font-size: calc(var(--u) * 19);
-  font-weight: 500;
-  line-height: 1.38;
-  color: var(--charcoal);
-}
-
-.slide-exchange-intro__url {
-  color: var(--keio-blue);
-  font-weight: 600;
-}
-
-.slide-exchange-intro__media {
-  margin: 0;
-}
-
-/* =========================
-   Slide 6: Exchange Teams (3-University 3-Match Rotation)
-   ========================= */
-
-.slide-exchange-teams__legend {
-  margin: calc(var(--u) * 22) 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--u) * 12) calc(var(--u) * 36);
-}
-
-.slide-exchange-teams__uni-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--u) * 10);
-}
-
-.slide-exchange-teams__uni-swatch {
-  width: calc(var(--u) * 20);
-  height: calc(var(--u) * 20);
-  flex-shrink: 0;
-}
-
-.slide-exchange-teams__uni-name {
-  font-size: calc(var(--u) * 26);
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.slide-exchange-teams__uni-group {
-  font-size: calc(var(--u) * 21);
-  font-weight: 500;
-  color: var(--charcoal);
-}
-
-.slide-exchange-teams__rounds {
-  margin: calc(var(--u) * 26) 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(var(--u) * 32);
-}
-
-.slide-exchange-teams__card {
-  background: #ffffff;
-  border: calc(var(--u) * 2) solid var(--light-gray);
-  border-top: calc(var(--u) * 8) solid var(--keio-blue);
-  padding: calc(var(--u) * 24) calc(var(--u) * 24) calc(var(--u) * 28);
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--u) * 18);
-}
-
-.slide-exchange-teams__card-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: calc(var(--u) * 12);
-  padding-bottom: calc(var(--u) * 12);
-  border-bottom: calc(var(--u) * 2) solid var(--light-gray);
-}
-
-.slide-exchange-teams__round-num {
-  font-size: calc(var(--u) * 34);
-  font-weight: 900;
-  color: var(--ink);
-  line-height: 1.15;
-}
-
-.slide-exchange-teams__split-tag {
-  font-size: calc(var(--u) * 22);
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.slide-exchange-teams__split-hub {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.slide-exchange-teams__source-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: calc(var(--u) * 180);
-  padding: calc(var(--u) * 12) calc(var(--u) * 24);
-  font-size: calc(var(--u) * 32);
-  font-weight: 900;
-  line-height: 1.1;
-  color: var(--paper);
-}
-
-.slide-exchange-teams__fork {
-  display: block;
-  width: 100%;
-  height: calc(var(--u) * 78);
-}
-
-.slide-exchange-teams__matchup {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: calc(var(--u) * 12);
-}
-
-.slide-exchange-teams__team {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: calc(var(--u) * 8);
-  padding: calc(var(--u) * 14) calc(var(--u) * 12);
-  background: var(--paper);
-  border: calc(var(--u) * 2.5) solid var(--ink);
-}
-
-.slide-exchange-teams__slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(var(--u) * 6);
-}
-
-.slide-exchange-teams__plus {
-  font-size: calc(var(--u) * 22);
-  font-weight: 900;
-  line-height: 1;
-  color: var(--ink);
-}
-
-.slide-exchange-teams__badge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: calc(var(--u) * 10) calc(var(--u) * 8);
-  font-size: calc(var(--u) * 28);
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--paper);
-  white-space: nowrap;
-}
-
-.slide-exchange-teams__vs {
-  font-size: calc(var(--u) * 26);
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  color: var(--charcoal);
-}
-
-.slide-exchange-teams__hooks {
-  margin: auto 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(var(--u) * 32);
-}
-
-.slide-exchange-teams__hook {
-  padding: calc(var(--u) * 18) calc(var(--u) * 24);
-  background: var(--ink);
-  color: var(--paper);
-  border-left: calc(var(--u) * 8) solid var(--keio-blue);
-  font-size: calc(var(--u) * 27);
-  font-weight: 800;
-  line-height: 1.3;
-  text-align: center;
-  white-space: nowrap;
-}
-
-/* =========================
-   Slide 7: Exchange Visual Showcase
-   ========================= */
-
-.slide-exchange-gallery {
-  padding-bottom: calc(var(--u) * 52);
-}
-
-.slide-exchange-gallery__layout {
-  margin-top: calc(var(--u) * 24);
-  flex: 1;
-  display: grid;
-  grid-template-columns: calc(var(--u) * 920) minmax(0, 1fr);
-  gap: calc(var(--u) * 40);
-  align-items: center;
-}
-
-.slide-exchange-gallery__anchor {
-  margin: 0;
-}
-
-.slide-exchange-gallery__anchor-frame {
-  border: calc(var(--u) * 4) solid var(--keio-blue);
-}
-
-.slide-exchange-gallery__anchor-caption {
-  font-size: calc(var(--u) * 26);
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.slide-exchange-gallery__photos {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--u) * 20);
-}
-
-.slide-exchange-gallery__sub-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--u) * 24);
-}
-
-.slide-exchange-gallery__card {
-  margin: 0;
-}
-
-.slide-exchange-gallery__sub-caption {
   margin-top: calc(var(--u) * 8);
-  font-size: calc(var(--u) * 19);
+  font-size: calc(var(--u) * 18);
+  font-weight: 500;
   line-height: 1.3;
+  color: var(--charcoal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================
+   Slide 6: Exchange Victory (Keio Win Highlight)
+   ========================= */
+
+.slide-exchange-victory {
+  padding: calc(var(--u) * 64) calc(var(--u) * 96) calc(var(--u) * 48);
+}
+
+.slide-exchange-victory__hero {
+  margin: calc(var(--u) * 28) auto 0;
+  width: calc(var(--u) * 1320);
+}
+
+.slide-exchange-victory__frame {
+  border: calc(var(--u) * 6) solid var(--keio-red);
+  box-shadow: 0 calc(var(--u) * 16) calc(var(--u) * 44) rgba(20, 20, 20, 0.16);
 }
 
 /* =========================
@@ -1154,7 +902,7 @@ button:disabled {
 }
 
 /* =========================
-   Slide 11: V化祭2027
+   Slide 10: V化祭2027
    ========================= */
 
 .slide-vkasai {
@@ -1183,22 +931,23 @@ button:disabled {
 }
 
 .slide-vkasai__companion {
-  padding-top: calc(var(--u) * 88);
+  padding-top: calc(var(--u) * 116);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  align-self: stretch;
 }
 
 .slide-vkasai__accent-bar {
   width: calc(var(--u) * 136);
-  height: calc(var(--u) * 12);
+  height: calc(var(--u) * 10);
   background: var(--keio-yellow);
-  margin-bottom: calc(var(--u) * 24);
+  margin-bottom: calc(var(--u) * 18);
 }
 
 .slide-vkasai__heading {
   margin: 0;
-  font-size: calc(var(--u) * 66);
+  font-size: calc(var(--u) * 64);
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 1.18;
@@ -1207,23 +956,23 @@ button:disabled {
 }
 
 .slide-vkasai__cta {
-  margin-top: calc(var(--u) * 48);
+  margin-top: calc(var(--u) * 30);
   width: 100%;
-  padding: calc(var(--u) * 48) calc(var(--u) * 52);
+  padding: calc(var(--u) * 32) calc(var(--u) * 40);
   background: var(--ink);
   color: var(--paper);
   border-left: calc(var(--u) * 12) solid var(--keio-yellow);
   display: flex;
   flex-direction: column;
-  gap: calc(var(--u) * 24);
+  gap: calc(var(--u) * 18);
 }
 
 .slide-vkasai__cta-heading {
   margin: 0;
-  font-size: calc(var(--u) * 54);
+  font-size: calc(var(--u) * 48);
   font-weight: 900;
   letter-spacing: -0.025em;
-  line-height: 1.22;
+  line-height: 1.2;
   color: var(--keio-yellow);
 }
 
@@ -1234,19 +983,66 @@ button:disabled {
 
 .slide-vkasai__cta-date {
   margin: 0;
-  font-size: calc(var(--u) * 42);
+  font-size: calc(var(--u) * 36);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  line-height: 1.3;
+  line-height: 1.25;
   color: var(--paper);
 }
 
-.slide-vkasai__cta-x {
+.slide-vkasai__codes {
+  margin-top: calc(var(--u) * 28);
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 28);
+}
+
+.slide-vkasai__code {
   margin: 0;
-  font-size: calc(var(--u) * 34);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--light-gray);
+  padding: calc(var(--u) * 24) calc(var(--u) * 20) calc(var(--u) * 20);
+  background: #ffffff;
+  border: calc(var(--u) * 2) solid var(--light-gray);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.slide-vkasai__qr-box {
+  width: calc(var(--u) * 236);
+  height: calc(var(--u) * 236);
+  padding: calc(var(--u) * 14);
+  background: #ffffff;
+}
+
+.slide-vkasai__qr-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.slide-vkasai__code-caption {
+  margin-top: calc(var(--u) * 14);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 4);
+}
+
+.slide-vkasai__code-label {
+  font-size: calc(var(--u) * 30);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.slide-vkasai__code-sub {
+  font-size: calc(var(--u) * 21);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--charcoal);
+  white-space: nowrap;
 }
 
 /* =========================

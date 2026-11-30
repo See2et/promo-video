@@ -55,3 +55,6 @@ qr-x-png,assets/media/qr/qr_x.png,Xの支給QRコード,エンディング,制�
 meetings-yamato-univ-thumbnail,assets/media/pictures/meetings/yamato-univ-thumbnail.jpg,大和大学公式YouTube動画サムネイル（「東の早慶 西の大和 をめざします」）,他大学との交流,https://i.ytimg.com/vi/xOat666hR10/maxresdefault.jpg,大和大学【公式】Yamato Univ.,参考引用・公開利用条件は発表前に確認,大和大学【公式】Yamato Univ.『西大和学園グループ「大和大学」』 https://youtu.be/xOat666hR10,1280,720,,,,,全体を表示
 vkasai-2027-poster,assets/media/pictures/vkasai-2027-poster.jpg,V化祭2027 公式ポスター,V化祭2027,制作担当者から提供,V化祭公式（NUMA・JVSL）,試写に使用・公開利用条件は発表前に確認,@vkasai_official,1414,2000,,,,,全体を表示（トリミングなし）
 meetings-sokei-yamato-thumb,assets/media/pictures/meetings/sokei-yamato-thumb.jpg,早慶・大和 3大学VRChat交流会サムネイル,他大学との交流,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,767,432,,,,,全体を表示
+meetings-sokei-yamato-winner,assets/media/pictures/meetings/sokei-yamato-winner.jpg,早慶・大和交流会の優勝発表画面（慶應義塾大学）,他大学との交流,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,1024,576,,,,,全体を表示
+qr-vkasai-press,assets/media/qr/qr_vkasai_press.png,V化祭2027 プレス記事のQRコード,V化祭2027,https://vr-lifemagazine.com/vkasai-2027/,指定URLから生成,制作素材,不要,320,320,,,,,余白を含む全体
+qr-vkasai-x,assets/media/qr/qr_vkasai_x.png,V化祭2027 公式XのQRコード,V化祭2027,https://x.com/vkasai_official,指定URLから生成,制作素材,不要,320,320,,,,,余白を含む全体

@@ -1,5 +1,5 @@
 import {useCallback, useLayoutEffect, useRef, useState, type ComponentType} from 'react';
-import {AbsoluteFill, Easing, Freeze, interpolate, useBufferState, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Freeze, useBufferState, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ActivityBackdrop} from '../components/ActivityBackdrop';
 import {Bamboo} from '../components/Bamboo';
 import {CampusBuildings} from '../components/CampusBuildings';
@@ -7,7 +7,7 @@ import {CampusMap} from '../components/CampusMap';
 import {ltShots} from '../config/assets';
 import {mapCredits} from '../config/copy';
 import {colors, layout} from '../config/design';
-import {campusFocus, campusProjection, campusZoom, clubRoomBuilding, mapCenter, mapView, wideZoom} from '../config/map';
+import {campusFocus, campusProjection, clubRoomBuilding, mapView} from '../config/map';
 import {ease} from '../config/motion';
 import {video} from '../config/timeline';
 import {FestivalGallery} from '../scenes/Festival';
@@ -17,9 +17,13 @@ import type {SlideVisual} from './types';
 
 export type SlideVisualProps = {paused?: boolean};
 
-const campusSettleFrame = 178;
-const campusCalloutFadeFrames = 18;
-const campusEntranceFrames = campusSettleFrame + campusCalloutFadeFrames + 2;
+const campusLoopFrames = 36 * video.fps;
+const campusLoopZoom = 18.0;
+const campusLoopPitch = 49;
+const campusLoopStartYaw = -32;
+const campusLoopCenter = {x: 710, y: 560};
+const calloutBadgeWidth = 304;
+const calloutBadgeHeight = 60;
 const endingEntranceFrames = 48;
 const ltWidth = 1008;
 
@@ -52,55 +56,53 @@ function isShotReady(layer: HTMLDivElement | null | undefined, startSeconds: num
   );
 }
 
-function CampusEntrance(_props: SlideVisualProps) {
+function CampusLoop(_props: SlideVisualProps) {
   const frame = useCurrentFrame();
-  const travel = interpolate(frame, [0, 150], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.bezier(0.16, 0, 0.24, 1),
-  });
-  const zoom = wideZoom + (campusZoom - wideZoom) * travel;
-  const streets = ease(frame, 102, 24);
-  const detail = ease(frame, 118, 24);
-  const pitch = interpolate(frame, [104, 174], [0, 49], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.inOut(Easing.sin),
-  });
-  const yaw = interpolate(frame, [96, campusSettleFrame], [0, -32], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.inOut(Easing.sin),
-  });
-  const center = {x: mapCenter.x + 28, y: mapCenter.y + 18};
-  const calloutOpacity = ease(frame, campusSettleFrame, campusCalloutFadeFrames);
-  const {project} = campusProjection(zoom, yaw, pitch, campusFocus, center);
+  const progress = ((frame % campusLoopFrames) + campusLoopFrames) % campusLoopFrames / campusLoopFrames;
+  const yaw = campusLoopStartYaw + progress * 360;
+  const {project} = campusProjection(campusLoopZoom, yaw, campusLoopPitch, campusFocus, campusLoopCenter);
   const [clubX, clubY] = project(clubRoomBuilding.x, clubRoomBuilding.y, clubRoomBuilding.height);
 
+  // Pull the callout smoothly inward toward the viewport center so it never jumps or clips across 360°.
+  const vx = campusLoopCenter.x - clubX;
+  const vy = campusLoopCenter.y - clubY;
+  const dist = Math.hypot(vx, vy) || 1;
+  const ux = vx / dist;
+  const uy = vy / dist;
+  const badgeCenterX = Math.max(
+    260 + calloutBadgeWidth / 2,
+    Math.min(mapView.width - 36 - calloutBadgeWidth / 2, clubX + ux * 210),
+  );
+  const badgeCenterY = Math.max(
+    210 + calloutBadgeHeight / 2,
+    Math.min(mapView.height - 60 - calloutBadgeHeight / 2, clubY + uy * 120),
+  );
+
   return <AbsoluteFill style={{background: colors.paper}}>
-    <CampusMap zoom={zoom} yaw={yaw} pitch={pitch} detail={detail} streets={streets}
-      focus={campusFocus} center={center}
-      overlay={() => calloutOpacity > 0 ? <div style={{
+    <CampusMap zoom={campusLoopZoom} yaw={yaw} pitch={campusLoopPitch} detail={1} streets={1}
+      focus={campusFocus} center={campusLoopCenter}
+      overlay={() => <div style={{
         position: 'absolute',
         inset: 0,
-        opacity: calloutOpacity,
         pointerEvents: 'none',
       }}>
         <svg width={mapView.width} height={mapView.height} style={{position: 'absolute', inset: 0}}>
-          <polyline
-            points={`${clubX},${clubY} ${clubX + 58},${clubY - 82} ${clubX + 86},${clubY - 82}`}
-            fill="none"
+          <line
+            x1={clubX}
+            y1={clubY}
+            x2={badgeCenterX}
+            y2={badgeCenterY}
             stroke={colors.paper}
             strokeWidth={7}
-            strokeLinejoin="round"
             strokeLinecap="round"
           />
-          <polyline
-            points={`${clubX},${clubY} ${clubX + 58},${clubY - 82} ${clubX + 86},${clubY - 82}`}
-            fill="none"
+          <line
+            x1={clubX}
+            y1={clubY}
+            x2={badgeCenterX}
+            y2={badgeCenterY}
             stroke={colors.keioRed}
             strokeWidth={3.5}
-            strokeLinejoin="round"
             strokeLinecap="round"
           />
           <circle cx={clubX} cy={clubY} r={16} fill="none" stroke={colors.keioRed} strokeWidth={3} opacity={0.45}/>
@@ -108,10 +110,12 @@ function CampusEntrance(_props: SlideVisualProps) {
         </svg>
         <div
           data-clubroom-callout="true"
+          data-campus-yaw={yaw.toFixed(1)}
           style={{
             position: 'absolute',
-            left: clubX + 84,
-            top: clubY - 110,
+            left: badgeCenterX,
+            top: badgeCenterY,
+            transform: 'translate(-50%, -50%)',
             padding: '10px 20px',
             background: colors.keioRed,
             color: colors.paper,
@@ -126,7 +130,7 @@ function CampusEntrance(_props: SlideVisualProps) {
         >
           SVRC 部室（Φ館）
         </div>
-      </div> : null}/>
+      </div>}/>
     <AbsoluteFill style={{
       background: colors.paper,
       clipPath: 'polygon(0 0, 900px 0, 816px 100%, 0 100%)',
@@ -134,9 +138,9 @@ function CampusEntrance(_props: SlideVisualProps) {
     <div style={{
       position: 'absolute',
       left: layout.margin,
-      bottom: 34,
-      fontSize: 19,
-      lineHeight: 1.45,
+      bottom: 28,
+      fontSize: 18,
+      lineHeight: 1.4,
       color: colors.charcoal,
       opacity: 0.72,
       background: colors.paper,
@@ -304,7 +308,7 @@ export const slideVisuals: Record<SlideVisual, {
   frames: number;
   playback: SlidePlayback;
 }> = {
-  campus: {component: CampusEntrance, frames: campusEntranceFrames, playback: 'entrance'},
+  campus: {component: CampusLoop, frames: campusLoopFrames, playback: 'loop'},
   tanabata: {component: TanabataLoop, frames: 15 * video.fps, playback: 'loop'},
   lt: {component: LtLoop, frames: ltTotalFrames, playback: 'loop'},
   ending: {component: EndingBackdrop, frames: endingEntranceFrames, playback: 'entrance'},

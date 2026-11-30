@@ -99,8 +99,18 @@ export function VkasaiSlide(_props: SlideContentProps) {
         <h2 className="slide-vkasai__cta-heading">{vkasaiSlide.callHeadline}</h2>
         <div className="slide-vkasai__cta-divider" aria-hidden="true"/>
         <p className="slide-vkasai__cta-date">{vkasaiSlide.recruitmentStart}</p>
-        <p className="slide-vkasai__cta-x">{vkasaiSlide.officialX}</p>
       </aside>
+      <div className="slide-vkasai__codes slide-enter slide-enter--delay-2">
+        {vkasaiSlide.codes.map(code => <figure key={code.file} className="slide-vkasai__code">
+          <div className="slide-vkasai__qr-box">
+            <SlideImage file={code.file} alt={code.alt} className="slide-vkasai__qr-img"/>
+          </div>
+          <figcaption className="slide-vkasai__code-caption">
+            <span className="slide-vkasai__code-label">{code.label}</span>
+            <span className="slide-vkasai__code-sub">{code.sub}</span>
+          </figcaption>
+        </figure>)}
+      </div>
     </div>
   </section>;
 }

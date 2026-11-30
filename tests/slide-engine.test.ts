@@ -8,16 +8,16 @@ test('manual navigation stops at the edges and clamps jumps', () => {
   assert.equal(getNextSlide(1, {type: 'prev'}), 1);
   assert.equal(getNextSlide(6, {type: 'prev'}), 5);
   assert.equal(getNextSlide(6, {type: 'next'}), 7);
-  assert.equal(getNextSlide(12, {type: 'next'}), 12);
+  assert.equal(getNextSlide(11, {type: 'next'}), 11);
   assert.equal(getNextSlide(6, {type: 'jump', slide: -2}), 1);
-  assert.equal(getNextSlide(6, {type: 'jump', slide: 99}), 12);
+  assert.equal(getNextSlide(6, {type: 'jump', slide: 99}), 11);
 });
 
 test('slide hashes are canonical and restricted to the deck', () => {
-  for (let slide = 1; slide <= 12; slide++) {
+  for (let slide = 1; slide <= 11; slide++) {
     assert.equal(parseSlideHash(formatSlideHash(slide)), slide);
   }
-  for (const hash of ['', '#0', '#13', '#02', '#1.5', '#2x']) {
+  for (const hash of ['', '#0', '#12', '#02', '#1.5', '#2x']) {
     assert.equal(parseSlideHash(hash), null);
   }
 });
@@ -30,9 +30,9 @@ test('the presenter answers readiness and decides slide requests', () => {
 });
 
 test('the audience follows valid presenter slides and ignores malformed messages', () => {
-  assert.deepEqual(receiveSyncMessage('audience', {type: 'slide', slide: 12}), {type: 'follow', slide: 12});
+  assert.deepEqual(receiveSyncMessage('audience', {type: 'slide', slide: 11}), {type: 'follow', slide: 11});
   assert.equal(receiveSyncMessage('audience', {type: 'request-slide', slide: 4}), null);
-  for (const malformed of [null, {type: 'unknown'}, {type: 'slide', slide: '2'}, {type: 'slide', slide: 13}]) {
+  for (const malformed of [null, {type: 'unknown'}, {type: 'slide', slide: '2'}, {type: 'slide', slide: 12}]) {
     assert.equal(receiveSyncMessage('audience', malformed), null);
   }
 });
