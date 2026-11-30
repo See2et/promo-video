@@ -23,6 +23,8 @@ pnpm test
 
 単一HTMLの書き出しには、写真の縮小に使う `libwebp` 対応のFFmpegが必要。スライド11（V化祭2027）の日程・テーマ・出展募集の概要は公開前のプレス下書きを参照して反映しているため、公式公開前の外部公開は行わない。LT録画は内部試写用のため、上映や配布の前に素材台帳に記載した公開範囲を制作担当者に確認する。
 
+公開条件を確認したうえで GitHub Pages の公開元を GitHub Actions に設定すると、`main` へのプッシュで標準ビルドが自動公開される。[投影画面](https://see2et.github.io/promo-video/)・[発表者画面](https://see2et.github.io/promo-video/?presenter=1)
+
 ## Studioで開く
 
 リポジトリ直下で実行する。Node.jsは `.node-version`、pnpmは `package.json` のバージョンを使う。初回は `fnm install` でNode.jsを用意し、pnpmがなければ `fnm use` のあとに `npm install --global pnpm@11.22.0` を実行する。
