@@ -22,6 +22,7 @@ export function ResearchVisionSlide(_props: SlideContentProps) {
           <span className="slide-research-vision__scope">{researchVisionSlide.scopeLabel}</span>
           <span className="slide-research-vision__number">{researchVisionSlide.labCount}</span>
           <span className="slide-research-vision__stat-label">{researchVisionSlide.labLabel}</span>
+          <span className="slide-research-vision__badge">{researchVisionSlide.labBadge}</span>
         </div>
         <div className="slide-research-vision__callout">
           <h2>

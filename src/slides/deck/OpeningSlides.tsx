@@ -20,22 +20,15 @@ export function TitleSlide(_props: SlideContentProps) {
 }
 
 export function OverviewSlide(_props: SlideContentProps) {
-  const [roomBack, headsets, roomPc] = overviewSlide.photos;
   return <section className="slide-body slide-overview">
     <div className="slide-overview__content slide-enter">
       <p className="slide-kicker slide-overview__eyebrow">{overviewSlide.eyebrow}</p>
       <h1 className="slide-overview__heading">{overviewSlide.heading}</h1>
       <p className="slide-overview__lead">{overviewSlide.lead}</p>
-      <div className="slide-overview__photos slide-enter slide-enter--delay-1" aria-label="部室と機材の写真">
-        <div className="slide-photo-frame slide-overview__photo">
-          <SlideImage file={roomBack.file} alt={roomBack.label} className="slide-photo-frame__img"/>
-        </div>
-        <div className="slide-photo-frame slide-overview__photo">
-          <SlideImage file={roomPc.file} alt={roomPc.label} className="slide-photo-frame__img"/>
-        </div>
-        <div className="slide-photo-frame slide-overview__photo slide-overview__photo--wide">
-          <SlideImage file={headsets.file} alt={headsets.label} className="slide-photo-frame__img"/>
-        </div>
+      <div className="slide-overview__photos slide-enter slide-enter--delay-1" aria-label="部室とVRChat集会の写真">
+        {overviewSlide.photos.map(photo => <div key={photo.file} className="slide-photo-frame slide-overview__photo">
+          <SlideImage file={photo.file} alt={photo.label} className="slide-photo-frame__img"/>
+        </div>)}
       </div>
     </div>
   </section>;

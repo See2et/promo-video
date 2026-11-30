@@ -1,5 +1,6 @@
-import {tanabataExpoSlide, tanabataMetricsSlide} from '../../config/deck';
+import {tanabataBookSlide, tanabataExpoSlide} from '../../config/deck';
 import type {SlideContentProps} from '../types';
+import {SlideImage} from './SlidePrimitives';
 
 export function TanabataExpoSlide(_props: SlideContentProps) {
   return <section className="slide-body slide-split-right slide-tanabata">
@@ -16,20 +17,34 @@ export function TanabataExpoSlide(_props: SlideContentProps) {
   </section>;
 }
 
-export function TanabataMetricsSlide(_props: SlideContentProps) {
-  return <section className="slide-body slide-split-right slide-tanabata">
-    <div className="slide-split-right__content slide-enter">
-      <p className="slide-kicker slide-tanabata__context">{tanabataMetricsSlide.context}</p>
-      <h1 className="slide-split-right__heading">{tanabataMetricsSlide.heading}</h1>
-      <dl className="slide-metrics">
-        {tanabataMetricsSlide.metrics.map(metric => <div key={metric.label} className="slide-metric">
-          <dt className="slide-metric__label">{metric.label}</dt>
-          <dd className="slide-metric__value">
-            <span className="slide-metric__number">{metric.value}</span>
-            <span className="slide-metric__unit">{metric.unit}</span>
-          </dd>
-        </div>)}
-      </dl>
+export function TanabataBookSlide(_props: SlideContentProps) {
+  return <section className="slide-body slide-tanabata-book">
+    <figure className="slide-tanabata-book__cover slide-enter">
+      <SlideImage
+        file={tanabataBookSlide.cover.file}
+        alt={tanabataBookSlide.cover.alt}
+        className="slide-tanabata-book__cover-img"
+      />
+    </figure>
+    <div className="slide-tanabata-book__detail slide-enter slide-enter--delay-1">
+      <header className="slide-tanabata-book__header">
+        <p className="slide-kicker slide-tanabata__context">{tanabataBookSlide.context}</p>
+        <h1 className="slide-tanabata-book__heading">{tanabataBookSlide.heading}</h1>
+      </header>
+      <ul className="slide-tanabata-book__stats">
+        {tanabataBookSlide.stats.map(stat => <li key={stat} className="slide-tanabata-book__stat">
+          {stat}
+        </li>)}
+      </ul>
+      <p className="slide-tanabata-book__summary">{tanabataBookSlide.summary}</p>
+      <figure className="slide-photo-frame slide-tanabata-book__booth slide-enter slide-enter--delay-2">
+        <SlideImage
+          file={tanabataBookSlide.booth.file}
+          alt={tanabataBookSlide.booth.alt}
+          className="slide-photo-frame__img"
+          style={{objectPosition: tanabataBookSlide.booth.position}}
+        />
+      </figure>
     </div>
   </section>;
 }

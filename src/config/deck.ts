@@ -1,4 +1,4 @@
-import {endingCodes, exchangePhotos, panelSlots} from './assets';
+import {endingCodes, exchangePhotos, festivalPhotos, meetingPhotos, panelSlots} from './assets';
 import {festival, location, opening} from './copy';
 
 export const deckMeta = {
@@ -12,7 +12,12 @@ export const overviewSlide = {
   eyebrow: `${location.university} ${location.place}${location.facility}（SFC）`,
   heading: 'SVRCとは？',
   lead: '慶應義塾大学湘南藤沢キャンパス（SFC）に拠点を置くVRサークル',
-  photos: panelSlots.room,
+  photos: [
+    panelSlots.room[0],
+    panelSlots.room[1],
+    meetingPhotos[0],
+    meetingPhotos[2],
+  ] as const,
 } as const;
 
 export const tanabataExpoSlide = {
@@ -21,28 +26,33 @@ export const tanabataExpoSlide = {
   pillars: [
     {
       label: 'VR体験会',
-      keyword: '無料VR体験 ／ 有料フルトラ体験',
-    },
-    {
-      label: '会誌の刊行・頒布',
-      keyword: '2026年初刊行・全24ページ',
+      keyword: '無料VR体験 ／ 有料フルトラ体験 35件',
     },
     {
       label: '技術・制作展示',
-      keyword: 'ポスター・開発成果物・VRデバイス',
+      keyword: 'ポスター・成果物・機材',
     },
   ],
 } as const;
 
-export const tanabataMetricsSlide = {
+export const tanabataBookSlide = {
   context: festival.context,
-  heading: '七夕祭の活動実績',
-  metrics: [
-    {label: '会誌販売', value: '29', unit: '部'},
-    {label: '有料フルトラ体験', value: '35', unit: '件'},
-    {label: '総売上', value: '23,400', unit: '円'},
-    {label: '寄付金', value: '1,700', unit: '円'},
-  ],
+  heading: '会誌を初刊行！',
+  cover: {
+    file: festivalPhotos.magazine[1].file,
+    alt: 'SVRC会誌の表紙',
+  },
+  booth: {
+    file: festivalPhotos.magazine[0].file,
+    alt: '七夕祭での会誌頒布ブース',
+    position: festivalPhotos.magazine[0].position,
+  },
+  stats: [
+    '2026年 初刊行',
+    '全24ページ',
+    '29部 頒布',
+  ] as const,
+  summary: 'アバターから研究まで部員が執筆',
 } as const;
 
 export const exchangeIntroSlide = {
@@ -86,6 +96,7 @@ export const researchVisionSlide = {
   scopeLabel: '慶應SFC（総合政策学部・環境情報学部）',
   labCount: '150+',
   labLabel: '文理様々な「研究会」',
+  labBadge: '1年生から所属OK',
   gapHeadlineLines: [
     'SFCには「XR／メタバース」を',
     '主軸にした研究会はない',

@@ -3,7 +3,7 @@ import {ExchangeIntroSlide, ExchangeVictorySlide} from './deck/ExchangeSlides';
 import {OverviewSlide, TitleSlide} from './deck/OpeningSlides';
 import {EndingSlide, MultilingualSlide, VkasaiSlide} from './deck/OutlookSlides';
 import {ResearchLtSlide, ResearchVisionSlide} from './deck/ResearchSlides';
-import {TanabataExpoSlide, TanabataMetricsSlide} from './deck/TanabataSlides';
+import {TanabataBookSlide, TanabataExpoSlide} from './deck/TanabataSlides';
 import type {SlideDefinition} from './types';
 
 export const slides = [
@@ -12,7 +12,7 @@ export const slides = [
   {id: 3, title: 'できたよ報告LT会', tone: 'dark', chapterColor: 'keioRed', visual: 'lt', Component: ResearchLtSlide},
   {id: 4, title: '研究「も」できるコミュニティを目指して！', tone: 'light', chapterColor: 'keioRed', Component: ResearchVisionSlide},
   {id: 5, title: '七夕祭への出展', tone: 'dark', chapterColor: 'keioYellow', visual: 'tanabata', Component: TanabataExpoSlide},
-  {id: 6, title: '七夕祭の活動実績', tone: 'dark', chapterColor: 'keioYellow', visual: 'tanabata', Component: TanabataMetricsSlide},
+  {id: 6, title: '会誌を初刊行！', tone: 'dark', chapterColor: 'keioYellow', Component: TanabataBookSlide},
   {id: 7, title: '他大学との交流：バーチャル早慶(+大和)戦！', tone: 'light', chapterColor: 'keioBlue', Component: ExchangeIntroSlide},
   {id: 8, title: '他大学との交流：優勝は慶應義塾大学！', tone: 'light', chapterColor: 'keioBlue', Component: ExchangeVictorySlide},
   {id: 9, title: '留学生の加入による多言語交流の広がり', tone: 'light', chapterColor: 'keioBlue', Component: MultilingualSlide},

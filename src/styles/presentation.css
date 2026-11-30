@@ -352,12 +352,7 @@ button:disabled {
 }
 
 .slide-overview__photo {
-  aspect-ratio: 4 / 3;
-}
-
-.slide-overview__photo--wide {
-  grid-column: 1 / -1;
-  aspect-ratio: 3 / 1;
+  aspect-ratio: 16 / 10;
 }
 
 /* =========================
@@ -418,47 +413,92 @@ button:disabled {
   white-space: nowrap;
 }
 
-/* Slide 4: Tanabata Metrics */
+/* Slide 6: Tanabata Book Showcase */
 
-.slide-metrics {
-  margin: calc(var(--u) * 56) 0 0;
+.slide-tanabata-book {
+  padding: calc(var(--u) * 76) calc(var(--u) * 96) calc(var(--u) * 68);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--u) * 44) calc(var(--u) * 40);
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--u) * 72);
+  align-items: stretch;
 }
 
-.slide-metric {
-  border-top: calc(var(--u) * 4) solid var(--keio-yellow);
-  padding-top: calc(var(--u) * 22);
+.slide-tanabata-book__cover {
+  margin: 0;
+  height: calc(var(--u) * 936);
+  aspect-ratio: 2480 / 3508;
+  background: #1C1C1C;
+  border: calc(var(--u) * 2) solid var(--charcoal);
+  box-shadow: 0 calc(var(--u) * 18) calc(var(--u) * 48) rgba(0, 0, 0, 0.45);
+  overflow: hidden;
 }
 
-.slide-metric__label {
-  font-size: calc(var(--u) * 30);
-  font-weight: 700;
-  color: var(--light-gray);
-  line-height: 1.3;
+.slide-tanabata-book__cover-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-.slide-metric__value {
-  margin: calc(var(--u) * 14) 0 0;
+.slide-tanabata-book__detail {
+  min-width: 0;
+  min-height: 0;
   display: flex;
-  align-items: baseline;
-  gap: calc(var(--u) * 8);
-  font-variant-numeric: tabular-nums;
+  flex-direction: column;
+  gap: calc(var(--u) * 26);
 }
 
-.slide-metric__number {
-  font-size: calc(var(--u) * 86);
+.slide-tanabata-book__header {
+  max-width: calc(var(--u) * 780);
+}
+
+.slide-tanabata-book__heading {
+  margin: 0;
+  font-size: calc(var(--u) * 84);
   font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 1.04;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
   color: var(--paper);
+  white-space: nowrap;
 }
 
-.slide-metric__unit {
+.slide-tanabata-book__stats {
+  margin: calc(var(--u) * 8) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--u) * 24);
+}
+
+.slide-tanabata-book__stat {
+  border-top: calc(var(--u) * 4) solid var(--keio-yellow);
+  padding: calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 14);
+  background: #1E1E1E;
   font-size: calc(var(--u) * 34);
-  font-weight: 700;
-  color: var(--keio-yellow);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+.slide-tanabata-book__summary {
+  margin: 0;
+  border-left: calc(var(--u) * 6) solid var(--keio-yellow);
+  padding: calc(var(--u) * 8) 0 calc(var(--u) * 8) calc(var(--u) * 24);
+  font-size: calc(var(--u) * 36);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--light-gray);
+  white-space: nowrap;
+}
+
+.slide-tanabata-book__booth {
+  margin: 0;
+  flex: 1;
+  min-height: 0;
+  border-color: var(--charcoal);
 }
 
 /* =========================
@@ -592,8 +632,21 @@ button:disabled {
   color: var(--charcoal);
 }
 
+.slide-research-vision__badge {
+  align-self: flex-start;
+  margin-top: calc(var(--u) * 8);
+  padding: calc(var(--u) * 10) calc(var(--u) * 24);
+  background: var(--keio-red);
+  color: var(--paper);
+  font-size: calc(var(--u) * 32);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
 .slide-research-vision__callout {
-  margin-top: calc(var(--u) * 52);
+  margin-top: calc(var(--u) * 38);
   border-left: calc(var(--u) * 8) solid var(--keio-red);
   padding: calc(var(--u) * 8) 0 calc(var(--u) * 8) calc(var(--u) * 28);
 }
