@@ -19,7 +19,6 @@ export function ResearchVisionSlide(_props: SlideContentProps) {
     <div className="slide-research-vision__grid">
       <div className="slide-research-vision__problem slide-enter slide-enter--delay-1">
         <div className="slide-research-vision__stat">
-          <span className="slide-research-vision__scope">{researchVisionSlide.scopeLabel}</span>
           <span className="slide-research-vision__number">{researchVisionSlide.labCount}</span>
           <span className="slide-research-vision__stat-label">{researchVisionSlide.labLabel}</span>
           <span className="slide-research-vision__badge">{researchVisionSlide.labBadge}</span>
@@ -45,12 +44,6 @@ export function ResearchVisionSlide(_props: SlideContentProps) {
           <text x={642} y={240} textAnchor="middle" fontSize={64} fontWeight={900} fill={colors.paper}>SVRC</text>
           <text x={642} y={292} textAnchor="middle" fontSize={23} fontWeight={600} fill={colors.lightGray}>XR研究の学生が集まる場</text>
         </svg>
-        <div className="slide-research-vision__summary">
-          <h2>
-            {researchVisionSlide.convergenceHeadlineLines.map(line => <span key={line} className="slide-line-block">{line}</span>)}
-          </h2>
-          <p className="slide-research-vision__status">{researchVisionSlide.convergenceStatus}</p>
-        </div>
       </div>
     </div>
   </section>;

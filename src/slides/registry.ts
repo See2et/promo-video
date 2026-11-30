@@ -14,7 +14,7 @@ export const slides = [
   {id: 5, title: '七夕祭への出展', tone: 'dark', chapterColor: 'keioYellow', visual: 'tanabata', Component: TanabataExpoSlide},
   {id: 6, title: '会誌を初刊行！', tone: 'dark', chapterColor: 'keioYellow', Component: TanabataBookSlide},
   {id: 7, title: '他大学との交流：バーチャル早慶(+大和)戦！', tone: 'light', chapterColor: 'keioBlue', Component: ExchangeIntroSlide},
-  {id: 8, title: '他大学との交流：優勝は慶應義塾大学！', tone: 'light', chapterColor: 'keioBlue', Component: ExchangeVictorySlide},
+  {id: 8, title: '他大学との交流：バーチャル早慶(+大和)戦！', tone: 'light', chapterColor: 'keioBlue', Component: ExchangeVictorySlide},
   {id: 9, title: '留学生の加入による多言語交流の広がり', tone: 'light', chapterColor: 'keioBlue', Component: MultilingualSlide},
   {id: 10, title: '「V化祭2027」に出展します！', tone: 'light', chapterColor: 'keioYellow', Component: VkasaiSlide},
   {id: 11, title: 'SVRC', tone: 'dark', chapterColor: 'gray', visual: 'ending', hideCornerLogo: true, Component: EndingSlide},

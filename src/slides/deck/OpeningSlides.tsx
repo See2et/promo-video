@@ -26,7 +26,10 @@ export function OverviewSlide(_props: SlideContentProps) {
       <h1 className="slide-overview__heading">{overviewSlide.heading}</h1>
       <p className="slide-overview__lead">{overviewSlide.lead}</p>
       <div className="slide-overview__photos slide-enter slide-enter--delay-1" aria-label="部室とVRChat集会の写真">
-        {overviewSlide.photos.map(photo => <div key={photo.file} className="slide-photo-frame slide-overview__photo">
+        {overviewSlide.photos.map((photo, index) => <div
+          key={photo.file}
+          className={`slide-photo-frame slide-overview__photo${index === 2 ? ' slide-overview__photo--wide' : ''}`}
+        >
           <SlideImage file={photo.file} alt={photo.label} className="slide-photo-frame__img"/>
         </div>)}
       </div>

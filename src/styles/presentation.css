@@ -319,44 +319,50 @@ button:disabled {
 .slide-overview__content {
   position: absolute;
   left: calc(var(--u) * 96);
-  top: calc(var(--u) * 96);
-  width: calc(var(--u) * 710);
+  top: calc(var(--u) * 52);
+  width: calc(var(--u) * 716);
 }
 
 .slide-overview__eyebrow {
   color: var(--keio-red);
-  font-size: calc(var(--u) * 30);
+  font-size: calc(var(--u) * 28);
+  margin-bottom: calc(var(--u) * 8);
 }
 
 .slide-overview__heading {
   margin: 0;
-  font-size: calc(var(--u) * 112);
+  font-size: calc(var(--u) * 100);
   font-weight: 900;
   letter-spacing: -0.05em;
-  line-height: 1.08;
+  line-height: 1.06;
 }
 
 .slide-overview__lead {
-  margin: calc(var(--u) * 24) 0 0;
-  font-size: calc(var(--u) * 38);
+  margin: calc(var(--u) * 14) 0 0;
+  font-size: calc(var(--u) * 34);
   font-weight: 700;
-  line-height: 1.42;
+  line-height: 1.38;
   color: var(--ink);
 }
 
 .slide-overview__photos {
-  margin-top: calc(var(--u) * 28);
+  margin-top: calc(var(--u) * 20);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--u) * 16);
+  gap: calc(var(--u) * 14);
 }
 
 .slide-overview__photo {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
+}
+
+.slide-overview__photo--wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
 }
 
 /* =========================
-   Slides 3, 4, 9: Right Column over Left Remotion Visual
+   Slides 3, 5: Right Column over Left Remotion Visual
    ========================= */
 
 .slide-split-right__content {
@@ -375,7 +381,11 @@ button:disabled {
   color: var(--paper);
 }
 
-/* Slide 3: Tanabata Expo */
+/* Slide 5: Tanabata Expo */
+
+.slide-tanabata .slide-split-right__content {
+  top: calc(var(--u) * 196);
+}
 
 .slide-tanabata__context {
   color: var(--keio-yellow);
@@ -383,12 +393,12 @@ button:disabled {
 }
 
 .slide-tanabata__pillars {
-  margin: calc(var(--u) * 56) 0 0;
+  margin: calc(var(--u) * 48) 0 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--u) * 44);
+  gap: calc(var(--u) * 40);
 }
 
 .slide-tanabata__pillar {
@@ -411,6 +421,44 @@ button:disabled {
   line-height: 1.35;
   color: var(--light-gray);
   white-space: nowrap;
+}
+
+.slide-tanabata__metric {
+  margin-top: calc(var(--u) * 18);
+  padding: calc(var(--u) * 14) calc(var(--u) * 22);
+  background: #1E1E1E;
+  border-top: calc(var(--u) * 4) solid var(--keio-yellow);
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 20);
+  white-space: nowrap;
+}
+
+.slide-tanabata__metric-label {
+  font-size: calc(var(--u) * 30);
+  font-weight: 700;
+  color: var(--light-gray);
+}
+
+.slide-tanabata__metric-figure {
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 6);
+  font-variant-numeric: tabular-nums;
+}
+
+.slide-tanabata__metric-value {
+  font-size: calc(var(--u) * 60);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+}
+
+.slide-tanabata__metric-unit {
+  font-size: calc(var(--u) * 30);
+  font-weight: 800;
+  color: var(--keio-yellow);
 }
 
 /* Slide 6: Tanabata Book Showcase */
@@ -445,7 +493,7 @@ button:disabled {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--u) * 26);
+  gap: calc(var(--u) * 24);
 }
 
 .slide-tanabata-book__header {
@@ -463,24 +511,50 @@ button:disabled {
 }
 
 .slide-tanabata-book__stats {
-  margin: calc(var(--u) * 8) 0 0;
+  margin: calc(var(--u) * 6) 0 0;
   padding: 0;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(var(--u) * 24);
+  gap: calc(var(--u) * 22);
 }
 
 .slide-tanabata-book__stat {
   border-top: calc(var(--u) * 4) solid var(--keio-yellow);
-  padding: calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 14);
+  padding: calc(var(--u) * 14) calc(var(--u) * 18) calc(var(--u) * 16);
   background: #1E1E1E;
-  font-size: calc(var(--u) * 34);
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 6);
   white-space: nowrap;
+}
+
+.slide-tanabata-book__stat-label {
+  font-size: calc(var(--u) * 21);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--light-gray);
+}
+
+.slide-tanabata-book__stat-figure {
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 6);
+  font-variant-numeric: tabular-nums;
+}
+
+.slide-tanabata-book__stat-value {
+  font-size: calc(var(--u) * 56);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+}
+
+.slide-tanabata-book__stat-unit {
+  font-size: calc(var(--u) * 26);
+  font-weight: 800;
+  color: var(--keio-yellow);
 }
 
 .slide-tanabata-book__summary {
@@ -502,69 +576,77 @@ button:disabled {
 }
 
 /* =========================
-   Slide 5: Exchange Intro (4-Visual Background Grid)
+   Slide 7: Exchange Intro (Asymmetric 2-Column Visual Showcase)
    ========================= */
 
 .slide-exchange-intro {
-  padding: calc(var(--u) * 52) calc(var(--u) * 96) calc(var(--u) * 36);
+  padding: calc(var(--u) * 52) calc(var(--u) * 96) calc(var(--u) * 44);
 }
 
-.slide-exchange-intro .slide-kicker {
+.slide-exchange-intro .slide-kicker,
+.slide-exchange-victory .slide-kicker {
   margin-bottom: calc(var(--u) * 6);
   font-size: calc(var(--u) * 28);
 }
 
-.slide-exchange-intro .slide-heading {
+.slide-exchange-intro .slide-heading,
+.slide-exchange-victory .slide-heading {
   font-size: calc(var(--u) * 64);
 }
 
 .slide-exchange-intro__groups {
-  margin: calc(var(--u) * 14) 0 0;
+  margin: calc(var(--u) * 16) 0 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(var(--u) * 24);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 14);
+  flex-wrap: nowrap;
+  align-self: flex-start;
 }
 
 .slide-exchange-intro__group {
-  border-left: calc(var(--u) * 8) solid var(--keio-blue);
-  padding: calc(var(--u) * 4) 0 calc(var(--u) * 4) calc(var(--u) * 16);
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--u) * 2);
-}
-
-.slide-exchange-intro__uni {
-  font-size: calc(var(--u) * 25);
+  background: #ffffff;
+  border: calc(var(--u) * 2) solid var(--light-gray);
+  border-left: calc(var(--u) * 7) solid var(--keio-blue);
+  padding: calc(var(--u) * 8) calc(var(--u) * 18);
+  font-size: calc(var(--u) * 24);
   font-weight: 800;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.slide-exchange-intro__club {
-  font-size: calc(var(--u) * 20);
-  font-weight: 500;
   line-height: 1.25;
-  color: var(--charcoal);
+  color: var(--ink);
   white-space: nowrap;
 }
 
-.slide-exchange-intro__grid {
-  margin: calc(var(--u) * 18) auto 0;
-  width: calc(var(--u) * 1296);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--u) * 18) calc(var(--u) * 36);
+.slide-exchange-intro__cross {
+  font-size: calc(var(--u) * 26);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gray);
 }
 
-.slide-exchange-intro__card {
+.slide-exchange-intro__layout {
+  margin-top: calc(var(--u) * 22);
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 676);
+  gap: calc(var(--u) * 28);
+  align-items: center;
+}
+
+.slide-exchange-intro__lead-visual {
   margin: 0;
 }
 
+.slide-exchange-intro__stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 18);
+}
+
 .slide-exchange-intro__credit {
-  margin-top: calc(var(--u) * 8);
-  font-size: calc(var(--u) * 18);
+  margin-top: calc(var(--u) * 10);
+  font-size: calc(var(--u) * 20);
   font-weight: 500;
   line-height: 1.3;
   color: var(--charcoal);
@@ -574,16 +656,16 @@ button:disabled {
 }
 
 /* =========================
-   Slide 6: Exchange Victory (Keio Win Highlight)
+   Slide 8: Exchange Victory (Keio Win Highlight)
    ========================= */
 
 .slide-exchange-victory {
-  padding: calc(var(--u) * 64) calc(var(--u) * 96) calc(var(--u) * 48);
+  padding: calc(var(--u) * 52) calc(var(--u) * 96) calc(var(--u) * 44);
 }
 
 .slide-exchange-victory__hero {
-  margin: calc(var(--u) * 28) auto 0;
-  width: calc(var(--u) * 1320);
+  margin: calc(var(--u) * 24) auto 0;
+  width: calc(var(--u) * 1380);
 }
 
 .slide-exchange-victory__frame {
@@ -592,15 +674,15 @@ button:disabled {
 }
 
 /* =========================
-   Slide 8: Research Vision
+   Slide 4: Research Vision
    ========================= */
 
 .slide-research-vision__grid {
-  margin-top: calc(var(--u) * 52);
+  margin-top: calc(var(--u) * 48);
   flex: 1;
   display: grid;
-  grid-template-columns: calc(var(--u) * 680) minmax(0, 1fr);
-  gap: calc(var(--u) * 72);
+  grid-template-columns: calc(var(--u) * 640) minmax(0, 1fr);
+  gap: calc(var(--u) * 64);
   align-items: center;
 }
 
@@ -608,13 +690,6 @@ button:disabled {
   display: flex;
   flex-direction: column;
   gap: calc(var(--u) * 10);
-}
-
-.slide-research-vision__scope {
-  font-size: calc(var(--u) * 28);
-  font-weight: 700;
-  color: var(--keio-red);
-  letter-spacing: 0.01em;
 }
 
 .slide-research-vision__number {
@@ -662,31 +737,12 @@ button:disabled {
 .slide-research-vision__solution {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--u) * 28);
-}
-
-.slide-research-vision__summary {
-  padding-top: calc(var(--u) * 24);
-  border-top: calc(var(--u) * 4) solid var(--ink);
-}
-
-.slide-research-vision__summary h2 {
-  margin: 0;
-  font-size: calc(var(--u) * 38);
-  font-weight: 800;
-  line-height: 1.42;
+  justify-content: center;
 }
 
 .slide-line-block {
   display: block;
   white-space: nowrap;
-}
-
-.slide-research-vision__status {
-  margin: calc(var(--u) * 14) 0 0;
-  font-size: calc(var(--u) * 34);
-  font-weight: 700;
-  color: var(--keio-red);
 }
 
 /* =========================

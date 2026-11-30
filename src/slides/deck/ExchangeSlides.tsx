@@ -1,3 +1,4 @@
+import {Fragment} from 'react';
 import {exchangeIntroSlide, exchangeVictorySlide} from '../../config/deck';
 import {colors} from '../../config/design';
 import type {SlideContentProps} from '../types';
@@ -10,15 +11,19 @@ export function ExchangeIntroSlide(_props: SlideContentProps) {
       kickerColor="keioBlue"
       title={exchangeIntroSlide.heading}
     />
-    <ul className="slide-exchange-intro__groups slide-enter slide-enter--delay-1">
-      {exchangeIntroSlide.groups.map(item => <li key={item.university} className="slide-exchange-intro__group"
-        style={{borderLeftColor: colors[item.accent]}}>
-        <span className="slide-exchange-intro__uni">{item.university}</span>
-        <span className="slide-exchange-intro__club">{item.group}</span>
-      </li>)}
+    <ul className="slide-exchange-intro__groups slide-enter slide-enter--delay-1" aria-label="参加団体">
+      {exchangeIntroSlide.groups.map((item, index) => <Fragment key={item.name}>
+        {index > 0 && <li className="slide-exchange-intro__cross" aria-hidden="true">×</li>}
+        <li
+          className="slide-exchange-intro__group"
+          style={{borderLeftColor: colors[item.accent]}}
+        >
+          {item.name}
+        </li>
+      </Fragment>)}
     </ul>
-    <div className="slide-exchange-intro__grid slide-enter slide-enter--delay-2">
-      <figure className="slide-exchange-intro__card">
+    <div className="slide-exchange-intro__layout slide-enter slide-enter--delay-2">
+      <figure className="slide-exchange-intro__lead-visual">
         <div className="slide-photo-frame slide-photo-frame--16-9">
           <SlideImage
             file={exchangeIntroSlide.yamatoThumbnail.file}
@@ -30,30 +35,22 @@ export function ExchangeIntroSlide(_props: SlideContentProps) {
           {exchangeIntroSlide.yamatoThumbnail.credit}
         </figcaption>
       </figure>
-      <figure className="slide-exchange-intro__card">
+      <div className="slide-exchange-intro__stack">
         <div className="slide-photo-frame slide-photo-frame--16-9">
           <SlideImage
             file={exchangeIntroSlide.groupPhoto.file}
-            alt={exchangeIntroSlide.groupPhoto.label}
+            alt={exchangeIntroSlide.groupPhoto.alt}
             className="slide-photo-frame__img"
           />
         </div>
-        <figcaption className="slide-photo-caption slide-photo-caption--compact">
-          {exchangeIntroSlide.groupPhoto.caption}
-        </figcaption>
-      </figure>
-      {exchangeIntroSlide.talks.map(talk => <figure key={talk.file} className="slide-exchange-intro__card">
         <div className="slide-photo-frame slide-photo-frame--16-9">
           <SlideImage
-            file={talk.file}
-            alt={talk.caption}
+            file={exchangeIntroSlide.yamatoTalk.file}
+            alt={exchangeIntroSlide.yamatoTalk.alt}
             className="slide-photo-frame__img"
           />
         </div>
-        <figcaption className="slide-photo-caption slide-photo-caption--compact">
-          {talk.caption}
-        </figcaption>
-      </figure>)}
+      </div>
     </div>
   </section>;
 }
@@ -63,11 +60,7 @@ export function ExchangeVictorySlide(_props: SlideContentProps) {
     <SlideHeader
       kicker={exchangeVictorySlide.kicker}
       kickerColor="keioBlue"
-      title={<>
-        {exchangeVictorySlide.headingPrefix}
-        <span style={{color: colors.keioRed}}>{exchangeVictorySlide.headingAccent}</span>
-        {exchangeVictorySlide.headingSuffix}
-      </>}
+      title={exchangeVictorySlide.heading}
     />
     <figure className="slide-exchange-victory__hero slide-enter slide-enter--delay-1">
       <div className="slide-photo-frame slide-photo-frame--16-9 slide-exchange-victory__frame">

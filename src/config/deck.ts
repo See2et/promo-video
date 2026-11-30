@@ -16,7 +16,6 @@ export const overviewSlide = {
     panelSlots.room[0],
     panelSlots.room[1],
     meetingPhotos[0],
-    meetingPhotos[2],
   ] as const,
 } as const;
 
@@ -26,11 +25,12 @@ export const tanabataExpoSlide = {
   pillars: [
     {
       label: 'VR体験会',
-      keyword: '無料VR体験 ／ 有料フルトラ体験 35件',
+      detail: '無料VR体験',
+      metric: {label: '有料フルトラ体験', value: '35', unit: '件'},
     },
     {
       label: '技術・制作展示',
-      keyword: 'ポスター・成果物・機材',
+      detail: 'ポスター・成果物・機材',
     },
   ],
 } as const;
@@ -48,9 +48,9 @@ export const tanabataBookSlide = {
     position: festivalPhotos.magazine[0].position,
   },
   stats: [
-    '2026年 初刊行',
-    '全24ページ',
-    '29部 頒布',
+    {label: '初刊行', value: '2026', unit: '年'},
+    {label: 'ページ数', value: '24', unit: 'ページ'},
+    {label: '頒布数', value: '29', unit: '部'},
   ] as const,
   summary: 'アバターから研究まで部員が執筆',
 } as const;
@@ -59,30 +59,28 @@ export const exchangeIntroSlide = {
   kicker: '他大学との交流',
   heading: 'バーチャル早慶(+大和)戦！',
   groups: [
-    {university: '慶應義塾大学', group: 'SVRC', accent: 'keioRed' as const},
-    {university: '早稲田大学', group: '早稲田大学VTuber研究会XR部', accent: 'charcoal' as const},
-    {university: '大和大学', group: '大和大学 VRチーム', accent: 'keioBlue' as const},
-  ],
+    {name: '慶應義塾大学 SVRC', accent: 'keioRed' as const},
+    {name: '早稲田大学VTuber研究会XR部', accent: 'charcoal' as const},
+    {name: '大和大学 VRチーム', accent: 'keioBlue' as const},
+  ] as const,
   yamatoThumbnail: {
     file: 'pictures/meetings/yamato-univ-thumbnail.jpg',
     alt: '大和大学公式YouTube動画サムネイル「東の早慶 西の大和 をめざします」',
     credit: '出典：大和大学【公式】Yamato Univ. (youtu.be/xOat666hR10)',
   },
   groupPhoto: {
-    ...exchangePhotos.yamato.group,
-    caption: '早慶・大和交流会の集合写真',
+    file: exchangePhotos.yamato.group.file,
+    alt: exchangePhotos.yamato.group.label,
   },
-  talks: [
-    {file: exchangePhotos.waseda.talk.file, caption: '早稲田大学VTuber研究会XR部の発表'},
-    {file: exchangePhotos.yamato.talk.file, caption: '大和大学 VRチームの発表'},
-  ] as const,
+  yamatoTalk: {
+    file: exchangePhotos.yamato.talk.file,
+    alt: '大和大学 VRチームの発表',
+  },
 } as const;
 
 export const exchangeVictorySlide = {
-  kicker: '他大学との交流：バーチャル早慶(+大和)戦！',
-  headingPrefix: '優勝は……',
-  headingAccent: '慶應義塾大学',
-  headingSuffix: '！！',
+  kicker: exchangeIntroSlide.kicker,
+  heading: exchangeIntroSlide.heading,
   screenshot: {
     file: 'pictures/meetings/sokei-yamato-winner.jpg',
     alt: 'バーチャル早慶(+大和)戦の優勝発表画面「優勝は... 慶應義塾大学」',
@@ -93,7 +91,6 @@ export const researchVisionSlide = {
   headingPrefix: '研究',
   headingAccent: '「も」',
   headingSuffix: 'できるコミュニティを目指して！',
-  scopeLabel: '慶應SFC（総合政策学部・環境情報学部）',
   labCount: '150+',
   labLabel: '文理様々な「研究会」',
   labBadge: '1年生から所属OK',
@@ -101,11 +98,6 @@ export const researchVisionSlide = {
     'SFCには「XR／メタバース」を',
     '主軸にした研究会はない',
   ] as const,
-  convergenceHeadlineLines: [
-    '各研究室に散らばったXR研究の学生を',
-    'SVRCに集めよう！',
-  ] as const,
-  convergenceStatus: '→ リストの作成・勧誘中...',
 } as const;
 
 export const researchLtSlide = {

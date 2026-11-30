@@ -10,7 +10,14 @@ export function TanabataExpoSlide(_props: SlideContentProps) {
       <ul className="slide-tanabata__pillars">
         {tanabataExpoSlide.pillars.map(pillar => <li key={pillar.label} className="slide-tanabata__pillar">
           <h2 className="slide-tanabata__pillar-title">{pillar.label}</h2>
-          <p className="slide-tanabata__pillar-detail">{pillar.keyword}</p>
+          <p className="slide-tanabata__pillar-detail">{pillar.detail}</p>
+          {'metric' in pillar && <div className="slide-tanabata__metric">
+            <span className="slide-tanabata__metric-label">{pillar.metric.label}</span>
+            <span className="slide-tanabata__metric-figure">
+              <strong className="slide-tanabata__metric-value">{pillar.metric.value}</strong>
+              <span className="slide-tanabata__metric-unit">{pillar.metric.unit}</span>
+            </span>
+          </div>}
         </li>)}
       </ul>
     </div>
@@ -32,8 +39,12 @@ export function TanabataBookSlide(_props: SlideContentProps) {
         <h1 className="slide-tanabata-book__heading">{tanabataBookSlide.heading}</h1>
       </header>
       <ul className="slide-tanabata-book__stats">
-        {tanabataBookSlide.stats.map(stat => <li key={stat} className="slide-tanabata-book__stat">
-          {stat}
+        {tanabataBookSlide.stats.map(stat => <li key={stat.label} className="slide-tanabata-book__stat">
+          <span className="slide-tanabata-book__stat-label">{stat.label}</span>
+          <span className="slide-tanabata-book__stat-figure">
+            <strong className="slide-tanabata-book__stat-value">{stat.value}</strong>
+            <span className="slide-tanabata-book__stat-unit">{stat.unit}</span>
+          </span>
         </li>)}
       </ul>
       <p className="slide-tanabata-book__summary">{tanabataBookSlide.summary}</p>
