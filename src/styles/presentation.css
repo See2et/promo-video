@@ -118,7 +118,7 @@ button:disabled {
 @keyframes slide-reveal {
   from {
     opacity: 0;
-    transform: translateY(calc(var(--u) * 20));
+    transform: translateY(var(--reveal-y, calc(var(--u) * 20)));
   }
   to {
     opacity: 1;
@@ -317,6 +317,7 @@ button:disabled {
    ========================= */
 
 .slide-overview__content {
+  --reveal-y: calc(var(--u) * 6);
   position: absolute;
   left: calc(var(--u) * 56);
   top: calc(var(--u) * 44);
@@ -347,6 +348,7 @@ button:disabled {
 }
 
 .slide-overview__photos {
+  --reveal-y: calc(var(--u) * 5);
   margin-top: calc(var(--u) * 16);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
