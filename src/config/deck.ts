@@ -107,32 +107,15 @@ export const researchLtSlide = {
 
 export const multilingualSlide = {
   heading: '留学生の加入による多言語交流の広がり',
-  languages: [
-    {label: '日本語', accent: 'ink' as const},
-    {label: 'English', accent: 'keioBlue' as const},
-    {label: '中文', accent: 'keioRed' as const},
+  bubbles: [
+    {lang: '日本語', accent: 'ink' as const, role: '基本の会話', side: 'left' as const},
+    {lang: 'English', accent: 'keioBlue' as const, role: '必要に応じて補足・説明', side: 'right' as const},
+    {lang: '中文', accent: 'keioRed' as const, role: '交流しながら学ぶ', side: 'left' as const},
   ] as const,
-  conversation: {
-    name: '対面・VRChat',
-    bubbles: [
-      {lang: '日本語', accent: 'ink' as const, role: '基本の会話', side: 'left' as const},
-      {lang: 'English', accent: 'keioBlue' as const, role: '必要に応じて補足・説明', side: 'right' as const},
-      {lang: '中文', accent: 'keioRed' as const, role: '交流しながら学ぶ', side: 'left' as const},
-    ],
-  },
-  discord: {
-    name: 'Discord',
-    posts: [
-      {lang: '日本語', accent: 'ink' as const, actor: '基本', text: '日本語でやりとり', isReply: false},
-      {lang: 'English', accent: 'keioBlue' as const, actor: '留学生', text: '主に英語で投稿', isReply: false},
-      {lang: 'English', accent: 'keioBlue' as const, actor: '他の部員', text: '英語で返信', isReply: true},
-    ],
-  },
   outlookLabel: '今後の展望',
-  outlookOrigin: 'SVRC',
   outlookTargets: [
     '他の国・言語話者の会員を増やす',
-    '中国など海外大学との交流',
+    '中国・アメリカなどの海外大学との交流',
   ] as const,
 } as const;
 

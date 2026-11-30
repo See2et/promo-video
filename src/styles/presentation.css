@@ -659,71 +659,31 @@ button:disabled {
 }
 
 /* =========================
-   Slide 10: Multilingual Exchange
+   Slide 9: Multilingual Exchange
    ========================= */
 
-.slide-multilingual__langs {
-  margin-top: calc(var(--u) * 24);
-  display: inline-flex;
+.slide-multilingual__stage {
+  flex: 1;
+  display: flex;
   align-items: center;
-  gap: calc(var(--u) * 16);
-}
-
-.slide-multilingual__lang {
-  padding: calc(var(--u) * 8) calc(var(--u) * 26);
-  font-size: calc(var(--u) * 28);
-  font-weight: 800;
-  color: var(--paper);
-}
-
-.slide-multilingual__spaces {
-  margin-top: calc(var(--u) * 24);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--u) * 40);
+  justify-content: center;
+  padding: calc(var(--u) * 28) 0;
 }
 
 .slide-multilingual__card {
+  width: min(100%, calc(var(--u) * 1140));
   background: #ffffff;
   border: calc(var(--u) * 2) solid var(--light-gray);
   border-top: calc(var(--u) * 8) solid var(--keio-blue);
-  padding: calc(var(--u) * 22) calc(var(--u) * 32) calc(var(--u) * 24);
+  padding: calc(var(--u) * 40) calc(var(--u) * 56);
   display: flex;
   flex-direction: column;
-  gap: calc(var(--u) * 20);
-}
-
-.slide-multilingual__card--discord {
-  border-top-color: var(--charcoal);
-}
-
-.slide-multilingual__card-head {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--u) * 12);
-  padding-bottom: calc(var(--u) * 14);
-  border-bottom: calc(var(--u) * 2) solid var(--light-gray);
-}
-
-.slide-multilingual__card-head h2 {
-  margin: 0;
-  font-size: calc(var(--u) * 42);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.slide-multilingual__hash {
-  font-size: calc(var(--u) * 44);
-  font-weight: 900;
-  line-height: 1;
-  color: var(--gray);
 }
 
 .slide-multilingual__bubbles {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--u) * 20);
+  gap: calc(var(--u) * 28);
 }
 
 .slide-multilingual__bubble-row {
@@ -741,11 +701,11 @@ button:disabled {
 .slide-multilingual__bubble {
   display: inline-flex;
   align-items: center;
-  gap: calc(var(--u) * 18);
-  padding: calc(var(--u) * 18) calc(var(--u) * 26);
+  gap: calc(var(--u) * 22);
+  padding: calc(var(--u) * 22) calc(var(--u) * 34);
   background: var(--paper);
   border: calc(var(--u) * 3) solid var(--ink);
-  border-radius: calc(var(--u) * 18);
+  border-radius: calc(var(--u) * 20);
   max-width: 90%;
 }
 
@@ -761,87 +721,18 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: calc(var(--u) * 6) calc(var(--u) * 16);
-  font-size: calc(var(--u) * 24);
+  padding: calc(var(--u) * 8) calc(var(--u) * 20);
+  font-size: calc(var(--u) * 28);
   font-weight: 800;
   color: var(--paper);
   white-space: nowrap;
 }
 
-.slide-multilingual__tag--sm {
-  padding: calc(var(--u) * 4) calc(var(--u) * 12);
-  font-size: calc(var(--u) * 20);
-}
-
 .slide-multilingual__bubble-role {
-  font-size: calc(var(--u) * 30);
+  font-size: calc(var(--u) * 36);
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
-}
-
-.slide-multilingual__thread {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--u) * 18);
-}
-
-.slide-multilingual__post {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: calc(var(--u) * 18);
-  padding: calc(var(--u) * 13) calc(var(--u) * 22);
-  background: var(--paper);
-  border: calc(var(--u) * 2) solid var(--light-gray);
-}
-
-.slide-multilingual__post--reply {
-  margin-left: calc(var(--u) * 58);
-  border-color: var(--keio-blue);
-}
-
-.slide-multilingual__reply-line {
-  position: absolute;
-  left: calc(var(--u) * -32);
-  top: calc(var(--u) * -20);
-  width: calc(var(--u) * 26);
-  height: calc(var(--u) * 54);
-  border-left: calc(var(--u) * 3) solid var(--keio-blue);
-  border-bottom: calc(var(--u) * 3) solid var(--keio-blue);
-}
-
-.slide-multilingual__avatar {
-  width: calc(var(--u) * 44);
-  height: calc(var(--u) * 44);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.slide-multilingual__post-body {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--u) * 6);
-}
-
-.slide-multilingual__post-meta {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--u) * 12);
-}
-
-.slide-multilingual__post-actor {
-  font-size: calc(var(--u) * 24);
-  font-weight: 800;
-  color: var(--charcoal);
-}
-
-.slide-multilingual__post-text {
-  margin: 0;
-  font-size: calc(var(--u) * 29);
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.25;
 }
 
 .slide-multilingual__outlook {
@@ -851,29 +742,17 @@ button:disabled {
   color: var(--paper);
   border-left: calc(var(--u) * 10) solid var(--keio-blue);
   display: grid;
-  grid-template-columns: calc(var(--u) * 240) calc(var(--u) * 180) minmax(0, 1fr);
+  grid-template-columns: auto calc(var(--u) * 180) minmax(0, 1fr);
   align-items: center;
   gap: calc(var(--u) * 28);
 }
 
-.slide-multilingual__outlook-left {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--u) * 6);
-}
-
 .slide-multilingual__outlook-label {
-  font-size: calc(var(--u) * 26);
-  font-weight: 800;
-  color: var(--keio-yellow);
-}
-
-.slide-multilingual__outlook-hub {
-  font-size: calc(var(--u) * 44);
+  font-size: calc(var(--u) * 38);
   font-weight: 900;
   letter-spacing: 0.02em;
-  color: var(--paper);
-  line-height: 1.05;
+  color: var(--keio-yellow);
+  white-space: nowrap;
 }
 
 .slide-multilingual__expand-svg {

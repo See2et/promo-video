@@ -8,21 +8,11 @@ import {SlideHeader, SlideImage} from './SlidePrimitives';
 export function MultilingualSlide(_props: SlideContentProps) {
   return <section className="slide-body slide-standard slide-multilingual">
     <SlideHeader title={multilingualSlide.heading}/>
-    <div className="slide-multilingual__langs slide-enter slide-enter--delay-1" aria-label="使用言語">
-      {multilingualSlide.languages.map(lang => <span
-        key={lang.label}
-        className="slide-multilingual__lang"
-        style={{background: colors[lang.accent]}}
-      >{lang.label}</span>)}
-    </div>
 
-    <div className="slide-multilingual__spaces slide-enter slide-enter--delay-1">
-      <article className="slide-multilingual__card slide-multilingual__card--conv" aria-label="対面・VRChatでの言語の使われ方">
-        <header className="slide-multilingual__card-head">
-          <h2>{multilingualSlide.conversation.name}</h2>
-        </header>
+    <div className="slide-multilingual__stage slide-enter slide-enter--delay-1">
+      <article className="slide-multilingual__card slide-multilingual__card--conv" aria-label="多言語交流の様子">
         <div className="slide-multilingual__bubbles">
-          {multilingualSlide.conversation.bubbles.map(b => <div
+          {multilingualSlide.bubbles.map(b => <div
             key={b.lang}
             className={`slide-multilingual__bubble-row slide-multilingual__bubble-row--${b.side}`}
           >
@@ -33,38 +23,10 @@ export function MultilingualSlide(_props: SlideContentProps) {
           </div>)}
         </div>
       </article>
-
-      <article className="slide-multilingual__card slide-multilingual__card--discord" aria-label="Discordでの言語の使われ方">
-        <header className="slide-multilingual__card-head slide-multilingual__card-head--discord">
-          <span className="slide-multilingual__hash" aria-hidden="true">#</span>
-          <h2>{multilingualSlide.discord.name}</h2>
-        </header>
-        <div className="slide-multilingual__thread">
-          {multilingualSlide.discord.posts.map((post, idx) => <div
-            key={`${post.actor}-${idx}`}
-            className={`slide-multilingual__post${post.isReply ? ' slide-multilingual__post--reply' : ''}`}
-          >
-            {post.isReply && <span className="slide-multilingual__reply-line" aria-hidden="true"/>}
-            <span className="slide-multilingual__avatar" style={{background: colors[post.accent]}} aria-hidden="true"/>
-            <div className="slide-multilingual__post-body">
-              <div className="slide-multilingual__post-meta">
-                <span className="slide-multilingual__post-actor">{post.actor}</span>
-                <span className="slide-multilingual__tag slide-multilingual__tag--sm" style={{background: colors[post.accent]}}>
-                  {post.lang}
-                </span>
-              </div>
-              <p className="slide-multilingual__post-text">{post.text}</p>
-            </div>
-          </div>)}
-        </div>
-      </article>
     </div>
 
     <aside className="slide-multilingual__outlook slide-enter slide-enter--delay-2" aria-label="今後の展望">
-      <div className="slide-multilingual__outlook-left">
-        <span className="slide-multilingual__outlook-label">{multilingualSlide.outlookLabel}</span>
-        <span className="slide-multilingual__outlook-hub">{multilingualSlide.outlookOrigin}</span>
-      </div>
+      <span className="slide-multilingual__outlook-label">{multilingualSlide.outlookLabel}</span>
       <svg viewBox="0 0 180 120" className="slide-multilingual__expand-svg" aria-hidden="true">
         <circle cx="24" cy="60" r="10" fill={colors.keioYellow}/>
         <path d="M40 60 L152 28" stroke={colors.keioYellow} strokeWidth="4" fill="none"/>
