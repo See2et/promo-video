@@ -3,7 +3,10 @@ import {festival, location, opening} from './copy';
 
 export const deckMeta = {
   title: 'SVRCの今までとこれから',
-  speakers: ['See2et', 'nyamunya'] as const,
+  speakers: [
+    {role: '環境情報学部 1年生', name: 'See2et / しーぜっと'},
+    {role: '総合政策学部 1年生', name: 'nyamunya'},
+  ] as const,
   affiliation: `${location.university} ${location.place}${location.facility} VRサークル`,
   clubFullName: opening.fullName,
 } as const;
@@ -51,7 +54,7 @@ export const tanabataBookSlide = {
     {label: 'ページ数', value: '24', unit: 'ページ'},
     {label: '頒布数', value: '29', unit: '部'},
   ] as const,
-  summary: 'アバターから研究まで部員が執筆',
+  topicsLabel: '寄稿記事の例',
   topics: [
     '「VRに触覚を！VRハプティクスの最新研究動向」',
     '「自宅でいつでもビリヤード！VRで楽しむリアルな球撞き体験」',

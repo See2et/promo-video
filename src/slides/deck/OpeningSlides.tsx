@@ -14,7 +14,10 @@ export function TitleSlide(_props: SlideContentProps) {
       <p className="slide-title__sub">{deckMeta.clubFullName}</p>
     </div>
     <footer className="slide-title__speakers slide-enter slide-enter--delay-1">
-      {deckMeta.speakers.map(name => <span key={name} className="slide-title__speaker">{name}</span>)}
+      {deckMeta.speakers.map(speaker => <div key={speaker.name} className="slide-title__speaker">
+        <span className="slide-title__speaker-role">{speaker.role}</span>
+        <span className="slide-title__speaker-name">{speaker.name}</span>
+      </div>)}
     </footer>
   </section>;
 }

@@ -58,3 +58,4 @@ meetings-sokei-yamato-thumb,assets/media/pictures/meetings/sokei-yamato-thumb.jp
 meetings-sokei-yamato-winner,assets/media/pictures/meetings/sokei-yamato-winner.jpg,早慶・大和交流会の優勝発表画面（慶應義塾大学）,他大学との交流,制作担当者から提供,未確認,内部試写に使用・上映と翌年度の再利用は未確認,未確認,1024,576,,,,,全体を表示
 qr-vkasai-press,assets/media/qr/qr_vkasai_press.png,V化祭2027 プレス記事のQRコード,V化祭2027,https://vr-lifemagazine.com/vkasai-2027/,指定URLから生成,制作素材,不要,320,320,,,,,余白を含む全体
 qr-vkasai-x,assets/media/qr/qr_vkasai_x.png,V化祭2027 公式XのQRコード,V化祭2027,https://x.com/vkasai_official,指定URLから生成,制作素材,不要,320,320,,,,,余白を含む全体
+campus-loop,assets/media/videos/campus-loop.mp4,SFC3Dマップ360度回転ループ映像,スライド2（SVRCとは？）,CampusLoopコンポジションからRemotionで事前レンダリング後に30fpsで再エンコード,SVRC（地図出典は画面内に明示）,制作素材,国土地理院ベクトルタイル提供実験（加工）・藤沢市 3D都市モデル（Project PLATEAU・2025年度）を加工,1920,1080,30,36,0,36,全体を表示・音声なし

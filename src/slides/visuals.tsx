@@ -6,7 +6,7 @@ import {CampusBuildings} from '../components/CampusBuildings';
 import {CampusMap} from '../components/CampusMap';
 import {ltShots} from '../config/assets';
 import {mapCredits} from '../config/copy';
-import {colors, layout} from '../config/design';
+import {colors, layout, type} from '../config/design';
 import {campusFocus, campusProjection, clubRoomBuilding, mapView} from '../config/map';
 import {ease} from '../config/motion';
 import {video} from '../config/timeline';
@@ -17,7 +17,7 @@ import type {SlideVisual} from './types';
 
 export type SlideVisualProps = {paused?: boolean};
 
-const campusLoopFrames = 36 * video.fps;
+export const campusLoopFrames = 36 * video.fps;
 const campusLoopZoom = 18.0;
 const campusLoopPitch = 49;
 const campusLoopStartYaw = -32;
@@ -56,7 +56,7 @@ function isShotReady(layer: HTMLDivElement | null | undefined, startSeconds: num
   );
 }
 
-function CampusLoop(_props: SlideVisualProps) {
+export function CampusLoop(_props: SlideVisualProps) {
   const frame = useCurrentFrame();
   const progress = ((frame % campusLoopFrames) + campusLoopFrames) % campusLoopFrames / campusLoopFrames;
   const yaw = campusLoopStartYaw + progress * 360;
@@ -78,7 +78,7 @@ function CampusLoop(_props: SlideVisualProps) {
     Math.min(mapView.height - 60 - calloutBadgeHeight / 2, clubY + uy * 120),
   );
 
-  return <AbsoluteFill style={{background: colors.paper}}>
+  return <AbsoluteFill style={{background: colors.paper, fontFamily: type.family}}>
     <CampusMap zoom={campusLoopZoom} yaw={yaw} pitch={campusLoopPitch} detail={1} streets={1}
       focus={campusFocus} center={campusLoopCenter}
       overlay={() => <div style={{

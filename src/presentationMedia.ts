@@ -6,6 +6,7 @@ const files = import.meta.glob<string>([
   '../assets/media/qr/*.{png,svg}',
   '../assets/media/brand/*.svg',
   '../assets/media/fonts/NotoSansJP.ttf',
+  '../assets/media/videos/campus-loop.mp4',
 ], {eager: true, import: 'default', query: '?url'});
 
 export function presentationMedia(path: string): string {
