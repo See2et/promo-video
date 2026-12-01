@@ -1,4 +1,4 @@
-export const SLIDE_COUNT = 11;
+export const SLIDE_COUNT = 12;
 
 export type SlideAction = {type: 'next' | 'prev'} | {type: 'jump'; slide: number};
 

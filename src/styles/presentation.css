@@ -946,7 +946,193 @@ button:disabled {
 }
 
 /* =========================
-   Slide 10: V化祭2027
+   Slide 10: V化祭2026
+   ========================= */
+
+@keyframes vkasai26-scroll-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+@keyframes vkasai26-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.slide-vkasai26__photos {
+  position: absolute;
+  top: calc(var(--u) * 8);
+  bottom: 0;
+  left: 0;
+  width: calc(var(--u) * 760);
+  overflow: hidden;
+  background: var(--ink);
+}
+
+/* Each item carries its own trailing gap so the duplicated list repeats at exactly -50%. */
+.slide-vkasai26__photo-track {
+  animation: vkasai26-scroll-up 42s linear infinite;
+  will-change: transform;
+}
+
+.slide-vkasai26__photo {
+  margin: 0 0 calc(var(--u) * 12);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.slide-vkasai26__photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide-vkasai26__info {
+  position: absolute;
+  top: calc(var(--u) * 64);
+  right: calc(var(--u) * 96);
+  bottom: calc(var(--u) * 60);
+  left: calc(var(--u) * 848);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.slide-vkasai26__kicker {
+  margin: 0 0 calc(var(--u) * 14);
+  padding-left: calc(var(--u) * 18);
+  border-left: calc(var(--u) * 10) solid var(--keio-yellow);
+  font-size: calc(var(--u) * 36);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+/* Width stays left of the corner BrandMark (x >= 1664). */
+.slide-vkasai26__logo-box {
+  width: calc(var(--u) * 720);
+  aspect-ratio: 2000 / 1125;
+  background: #ffffff;
+  border: calc(var(--u) * 2) solid var(--light-gray);
+}
+
+.slide-vkasai26__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.slide-vkasai26__metrics {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 28);
+}
+
+.slide-vkasai26__metric {
+  padding: calc(var(--u) * 18) calc(var(--u) * 32) calc(var(--u) * 14);
+  background: var(--ink);
+  border-left: calc(var(--u) * 12) solid var(--keio-yellow);
+}
+
+.slide-vkasai26__metric-label {
+  font-size: calc(var(--u) * 32);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--light-gray);
+}
+
+.slide-vkasai26__metric-value {
+  margin: 0;
+  font-size: calc(var(--u) * 112);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--keio-yellow);
+  white-space: nowrap;
+}
+
+.slide-vkasai26__metric-unit {
+  margin-left: calc(var(--u) * 8);
+  font-size: calc(var(--u) * 44);
+  letter-spacing: 0;
+  color: var(--paper);
+}
+
+.slide-vkasai26__exhibitors {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+}
+
+.slide-vkasai26__exhibitors-label {
+  margin: 0;
+  font-size: calc(var(--u) * 30);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--charcoal);
+}
+
+.slide-vkasai26__sr-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.slide-vkasai26__marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.slide-vkasai26__marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.slide-vkasai26__marquee-track--left {
+  animation: vkasai26-marquee 48s linear infinite;
+}
+
+.slide-vkasai26__marquee-track--right {
+  animation: vkasai26-marquee 52s linear infinite reverse;
+}
+
+.slide-vkasai26__chip {
+  flex: none;
+  margin-right: calc(var(--u) * 14);
+  padding: calc(var(--u) * 10) calc(var(--u) * 24);
+  background: #ffffff;
+  border: calc(var(--u) * 2) solid var(--light-gray);
+  font-size: calc(var(--u) * 30);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.slide-stage[data-preview='static'] .slide-vkasai26__photo-track,
+.slide-stage[data-preview='static'] .slide-vkasai26__marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-vkasai26__photo-track,
+  .slide-vkasai26__marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* =========================
+   Slide 11: V化祭2027
    ========================= */
 
 .slide-vkasai {
@@ -1034,6 +1220,18 @@ button:disabled {
   color: var(--paper);
 }
 
+.slide-vkasai__cta-deadline {
+  margin: 0;
+  align-self: flex-start;
+  padding: calc(var(--u) * 6) calc(var(--u) * 20);
+  background: var(--keio-yellow);
+  font-size: calc(var(--u) * 40);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
 .slide-vkasai__codes {
   margin-top: calc(var(--u) * 28);
   width: 100%;
@@ -1104,30 +1302,50 @@ button:disabled {
 
 .slide-ending__closing {
   margin: calc(var(--u) * 20) 0 0;
-  font-size: calc(var(--u) * 42);
+  font-size: calc(var(--u) * 34);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--light-gray);
+  white-space: nowrap;
 }
 
-.slide-ending__codes {
+.slide-ending__groups {
   position: absolute;
   top: calc(var(--u) * 212);
   right: calc(var(--u) * 96);
   display: flex;
-  gap: calc(var(--u) * 64);
+  align-items: flex-start;
+  gap: calc(var(--u) * 44);
+}
+
+.slide-ending__codes {
+  display: flex;
+  gap: calc(var(--u) * 40);
 }
 
 .slide-ending__code {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
 }
 
+/* The V化祭 code sits behind a divider so it reads as a separate group from SVRC. */
+.slide-ending__code--vkasai {
+  padding-left: calc(var(--u) * 44);
+  border-left: calc(var(--u) * 3) solid var(--charcoal);
+}
+
 .slide-ending__qr-box {
-  width: calc(var(--u) * 480);
-  height: calc(var(--u) * 480);
-  padding: calc(var(--u) * 16);
+  width: calc(var(--u) * 320);
+  height: calc(var(--u) * 320);
+  padding: calc(var(--u) * 14);
   background: #FFFFFF;
+}
+
+.slide-ending__code--vkasai .slide-ending__qr-box {
+  outline: calc(var(--u) * 6) solid var(--keio-yellow);
 }
 
 .slide-ending__qr-img {
@@ -1145,15 +1363,30 @@ button:disabled {
 }
 
 .slide-ending__caption-label {
-  font-size: calc(var(--u) * 50);
+  font-size: calc(var(--u) * 44);
   font-weight: 800;
+  line-height: 1.2;
   color: var(--paper);
+  white-space: nowrap;
+}
+
+.slide-ending__caption-label--vkasai {
+  font-size: calc(var(--u) * 34);
+  color: var(--keio-yellow);
 }
 
 .slide-ending__caption-url {
-  font-size: calc(var(--u) * 24);
+  font-size: calc(var(--u) * 22);
   font-weight: 500;
   color: var(--gray);
+  white-space: nowrap;
+}
+
+.slide-ending__caption-note {
+  font-size: calc(var(--u) * 28);
+  font-weight: 800;
+  color: var(--paper);
+  white-space: nowrap;
 }
 
 .slide-ending__credit {

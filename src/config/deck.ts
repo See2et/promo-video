@@ -128,6 +128,45 @@ export const multilingualSlide = {
   ] as const,
 } as const;
 
+export const vkasai2026Slide = {
+  kicker: '2026 開催実績',
+  logo: {
+    file: 'pictures/vkasai2026/vkasai-logo.png',
+    alt: 'V化祭ロゴ',
+  },
+  photos: [1, 2, 3, 4, 5, 6, 7].map(n => ({
+    file: `pictures/vkasai2026/photo-${n}.jpg`,
+    alt: `V化祭2026 会場の様子（${n}/7）`,
+  })),
+  metrics: [
+    {label: '出展団体', value: '20', unit: '団体'},
+    {label: 'ユニーク来場者', value: '400+', unit: '人'},
+  ] as const,
+  exhibitorsLabel: '出展団体一覧',
+  exhibitors: [
+    '慶應義塾大学 SVRC',
+    '東京大学 VRサークルUT-virtual',
+    '京都大学 KU-virtual',
+    '東北大学 メタバース研究会',
+    '神奈川工科大学 KAITVR',
+    '日本大学 Nu.メタ創',
+    '東京造形大学 仮想空間研究会',
+    '京都精華大学 VR部',
+    '山形大学 VR部',
+    'ZEN大学 ZENVR',
+    'N高グループ VRChat同好会',
+    '武蔵高等学校中学校',
+    '勇志国際高等学校 メタバース生 対外交流委員会',
+    '山口VRサークル Fulldive Universal Gateway Unit',
+    '高校生集会',
+    'KuronekoServer',
+    'USLOG',
+    'Harunami_0819',
+    'Masterd',
+    '琥珀',
+  ] as const,
+} as const;
+
 export const vkasaiSlide = {
   heading: '「V化祭2027」に出展します！',
   poster: {
@@ -136,6 +175,7 @@ export const vkasaiSlide = {
   },
   callHeadline: 'みなさんも出展しませんか？',
   recruitmentStart: '2026年12月1日 募集開始',
+  deadline: '応募締切：12月15日（火）',
   codes: [
     {
       file: 'qr/qr_vkasai_press.png',
@@ -158,4 +198,11 @@ export const endingSlide = {
     {...endingCodes[0], url: 'sites.google.com/keio.jp/svrc'},
     {...endingCodes[1], url: 'x.com/sfcvr'},
   ],
+  vkasaiCode: {
+    file: 'qr/qr_vkasai_press.png',
+    label: 'V化祭2027 プレス記事',
+    url: 'vr-lifemagazine.com/vkasai-2027',
+    note: '応募締切 12/15',
+    alt: 'V化祭2027 プレス記事（vr-lifemagazine.com/vkasai-2027/）のQRコード',
+  },
 } as const;
