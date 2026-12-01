@@ -2,7 +2,7 @@ import {endingCodes, exchangePhotos, festivalPhotos, meetingPhotos, panelSlots} 
 import {festival, location, opening} from './copy';
 
 export const deckMeta = {
-  title: 'SVRCのここがすごい！！',
+  title: 'SVRCの今までとこれから',
   speakers: ['See2et', 'nyamunya'] as const,
   affiliation: `${location.university} ${location.place}${location.facility} VRサークル`,
   clubFullName: opening.fullName,
@@ -48,11 +48,14 @@ export const tanabataBookSlide = {
     position: festivalPhotos.magazine[0].position,
   },
   stats: [
-    {label: '初刊行', value: '2026', unit: '年'},
     {label: 'ページ数', value: '24', unit: 'ページ'},
     {label: '頒布数', value: '29', unit: '部'},
   ] as const,
   summary: 'アバターから研究まで部員が執筆',
+  topics: [
+    '「VRに触覚を！VRハプティクスの最新研究動向」',
+    '「自宅でいつでもビリヤード！VRで楽しむリアルな球撞き体験」',
+  ] as const,
 } as const;
 
 export const exchangeIntroSlide = {

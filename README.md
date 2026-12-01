@@ -4,7 +4,7 @@
 
 ## XRKaigi発表
 
-「SVRCのここがすごい！！」は、11枚のスライドを手動で送る7分間の発表用モード。地図、七夕祭の写真、LT会の録画は、サイネージ映像と同じ部品を `@remotion/player` で再生する。60秒の映像の構成と仕様は [guidelines/](guidelines/) を参照。
+「SVRCの今までとこれから」は、11枚のスライドを手動で送る7分間の発表用モード。地図、七夕祭の写真、LT会の録画は、サイネージ映像と同じ部品を `@remotion/player` で再生する。60秒の映像の構成と仕様は [guidelines/](guidelines/) を参照。
 
 ```sh
 pnpm dev

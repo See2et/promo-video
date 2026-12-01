@@ -7,7 +7,7 @@ import {TanabataBookSlide, TanabataExpoSlide} from './deck/TanabataSlides';
 import type {SlideDefinition} from './types';
 
 export const slides = [
-  {id: 1, title: 'SVRCのここがすごい！！', tone: 'dark', chapterColor: 'gray', Component: TitleSlide},
+  {id: 1, title: 'SVRCの今までとこれから', tone: 'dark', chapterColor: 'gray', Component: TitleSlide},
   {id: 2, title: 'SVRCとは？', tone: 'light', chapterColor: 'keioRed', visual: 'campus', Component: OverviewSlide},
   {id: 3, title: 'できたよ報告LT会', tone: 'dark', chapterColor: 'keioRed', visual: 'lt', Component: ResearchLtSlide},
   {id: 4, title: '研究「も」できるコミュニティを目指して！', tone: 'light', chapterColor: 'keioRed', Component: ResearchVisionSlide},

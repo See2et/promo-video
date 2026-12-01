@@ -9,7 +9,7 @@ export function TitleSlide(_props: SlideContentProps) {
       <div className="slide-title__rule" aria-hidden="true"/>
       <h1 className="slide-title__heading">
         <span className="slide-title__line"><span className="slide-title__brand">SVRC</span>の</span>
-        <span className="slide-title__line">ここがすごい！！</span>
+        <span className="slide-title__line">今までとこれから</span>
       </h1>
       <p className="slide-title__sub">{deckMeta.clubFullName}</p>
     </div>

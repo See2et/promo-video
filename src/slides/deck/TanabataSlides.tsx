@@ -47,7 +47,14 @@ export function TanabataBookSlide(_props: SlideContentProps) {
           </span>
         </li>)}
       </ul>
-      <p className="slide-tanabata-book__summary">{tanabataBookSlide.summary}</p>
+      <div className="slide-tanabata-book__contents">
+        <p className="slide-tanabata-book__summary">{tanabataBookSlide.summary}</p>
+        <ul className="slide-tanabata-book__topics">
+          {tanabataBookSlide.topics.map(topic => <li key={topic} className="slide-tanabata-book__topic">
+            {topic}
+          </li>)}
+        </ul>
+      </div>
       <figure className="slide-photo-frame slide-tanabata-book__booth slide-enter slide-enter--delay-2">
         <SlideImage
           file={tanabataBookSlide.booth.file}
