@@ -651,12 +651,12 @@ button:disabled {
 }
 
 .slide-exchange-intro__groups {
-  margin: calc(var(--u) * 16) 0 0;
+  margin: calc(var(--u) * 14) 0 0;
   padding: 0;
   list-style: none;
   display: inline-flex;
   align-items: center;
-  gap: calc(var(--u) * 14);
+  gap: calc(var(--u) * 20);
   flex-wrap: nowrap;
   align-self: flex-start;
 }
@@ -664,28 +664,27 @@ button:disabled {
 .slide-exchange-intro__group {
   background: #ffffff;
   border: calc(var(--u) * 2) solid var(--light-gray);
-  border-left: calc(var(--u) * 7) solid var(--keio-blue);
-  padding: calc(var(--u) * 8) calc(var(--u) * 18);
-  font-size: calc(var(--u) * 24);
+  padding: calc(var(--u) * 10) calc(var(--u) * 28);
+  font-size: calc(var(--u) * 38);
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--ink);
   white-space: nowrap;
 }
 
 .slide-exchange-intro__cross {
-  font-size: calc(var(--u) * 26);
+  font-size: calc(var(--u) * 36);
   font-weight: 800;
   line-height: 1;
   color: var(--gray);
 }
 
 .slide-exchange-intro__layout {
-  margin-top: calc(var(--u) * 22);
+  margin-top: calc(var(--u) * 18);
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 676);
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 648);
   gap: calc(var(--u) * 28);
   align-items: center;
 }
@@ -999,8 +998,13 @@ button:disabled {
   justify-content: space-between;
 }
 
+.slide-vkasai26__brand {
+  display: flex;
+  flex-direction: column;
+}
+
 .slide-vkasai26__kicker {
-  margin: 0 0 calc(var(--u) * 14);
+  margin: 0;
   padding-left: calc(var(--u) * 18);
   border-left: calc(var(--u) * 10) solid var(--keio-yellow);
   font-size: calc(var(--u) * 36);
@@ -1009,19 +1013,24 @@ button:disabled {
   color: var(--ink);
 }
 
-/* Width stays left of the corner BrandMark (x >= 1664). */
+/* Sits below the top-right BrandMark (bottom at y=184) and trims only transparent PNG padding. */
 .slide-vkasai26__logo-box {
-  width: calc(var(--u) * 720);
-  aspect-ratio: 2000 / 1125;
-  background: #ffffff;
-  border: calc(var(--u) * 2) solid var(--light-gray);
+  margin: calc(var(--u) * 80) auto 0;
+  width: calc(var(--u) * 940);
+  height: calc(var(--u) * 240);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .slide-vkasai26__logo {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  width: calc(var(--u) * 1440);
+  max-width: none;
+  height: auto;
+  flex: none;
+  transform: translateX(0.8%);
 }
 
 .slide-vkasai26__metrics {
@@ -1108,11 +1117,11 @@ button:disabled {
 
 .slide-vkasai26__chip {
   flex: none;
-  margin-right: calc(var(--u) * 14);
-  padding: calc(var(--u) * 10) calc(var(--u) * 24);
+  margin-right: calc(var(--u) * 16);
+  padding: calc(var(--u) * 12) calc(var(--u) * 28);
   background: #ffffff;
   border: calc(var(--u) * 2) solid var(--light-gray);
-  font-size: calc(var(--u) * 30);
+  font-size: calc(var(--u) * 35);
   font-weight: 700;
   line-height: 1.25;
   color: var(--ink);
@@ -1291,10 +1300,14 @@ button:disabled {
    Slide 12: Ending (QR + BrandMark + CampusBuildings)
    ========================= */
 
+.slide-ending {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc(var(--u) * 96);
+}
+
 .slide-ending__left {
-  position: absolute;
-  left: calc(var(--u) * 96);
-  top: calc(var(--u) * 188);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1310,9 +1323,6 @@ button:disabled {
 }
 
 .slide-ending__groups {
-  position: absolute;
-  top: calc(var(--u) * 212);
-  right: calc(var(--u) * 96);
   display: flex;
   align-items: flex-start;
   gap: calc(var(--u) * 44);

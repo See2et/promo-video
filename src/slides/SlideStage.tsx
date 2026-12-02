@@ -1,4 +1,4 @@
-import {useEffect, useRef} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {BrandMark} from '../components/BrandMark';
 import {colors} from '../config/design';
 import {SLIDE_COUNT} from '../engine/navigation';
@@ -8,46 +8,130 @@ import {SlidePlayer, type SlidePreviewMode} from './SlidePlayer';
 import type {SlideDefinition} from './types';
 import {slideVisuals} from './visuals';
 
-function CampusLoopVideo({preview}: {preview: SlidePreviewMode}) {
+const campusVideoStyle = {
+  position: 'absolute',
+  inset: 0,
+  display: 'block',
+  width: '100%',
+  height: '100%',
+  objectFit: 'cover',
+} as const;
+
+function hasDisplayableFrame(video: HTMLVideoElement | null): boolean {
+  return Boolean(video && video.readyState >= 2 && video.videoWidth > 0);
+}
+
+function CampusStageVideo({preview}: {preview: SlidePreviewMode}) {
   const isStatic = preview === 'static';
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [phase, setPhase] = useState<'intro' | 'handoff' | 'loop'>(isStatic ? 'loop' : 'intro');
+  const introRef = useRef<HTMLVideoElement>(null);
+  const loopRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const element = videoRef.current;
-    if (!element) return;
-    if (isStatic) {
-      element.pause();
-      if (element.readyState >= 1) {
-        element.currentTime = 0;
-      }
-      return;
+    setPhase(isStatic ? 'loop' : 'intro');
+  }, [isStatic]);
+
+  const startLoopPlayback = () => {
+    const loopVideo = loopRef.current;
+    if (!loopVideo) return;
+    if (loopVideo.readyState >= 1 && loopVideo.paused && loopVideo.currentTime !== 0) {
+      loopVideo.currentTime = 0;
     }
-    const playPromise = element.play();
+    const playPromise = loopVideo.play();
     if (playPromise) {
       playPromise.catch(() => {});
     }
-  }, [isStatic]);
+  };
 
-  return <div className="slide-player" inert>
+  useEffect(() => {
+    const loopVideo = loopRef.current;
+    const introVideo = introRef.current;
+    if (isStatic) {
+      if (loopVideo) {
+        loopVideo.pause();
+        if (loopVideo.readyState >= 1) {
+          loopVideo.currentTime = 0;
+        }
+      }
+      return;
+    }
+
+    if (phase === 'intro') {
+      if (loopVideo) {
+        loopVideo.pause();
+        if (loopVideo.readyState >= 1) {
+          loopVideo.currentTime = 0;
+        }
+      }
+      if (introVideo) {
+        if (introVideo.readyState >= 1) {
+          introVideo.currentTime = 0;
+        }
+        const playPromise = introVideo.play();
+        if (playPromise) {
+          playPromise.catch(() => {});
+        }
+      }
+      return;
+    }
+
+    startLoopPlayback();
+
+    if (phase === 'handoff' && hasDisplayableFrame(loopVideo)) {
+      setPhase('loop');
+    }
+  }, [isStatic, phase]);
+
+  const handleIntroEnded = () => {
+    startLoopPlayback();
+    setPhase(hasDisplayableFrame(loopRef.current) ? 'loop' : 'handoff');
+  };
+
+  const handleIntroError = () => {
+    startLoopPlayback();
+    setPhase('loop');
+  };
+
+  const handleLoopFrameReady = () => {
+    if (!isStatic && phase === 'handoff' && hasDisplayableFrame(loopRef.current)) {
+      startLoopPlayback();
+      setPhase('loop');
+    }
+  };
+
+  return <div className="slide-player" data-campus-phase={isStatic ? 'static' : phase} inert>
     <video
-      ref={videoRef}
+      ref={loopRef}
+      data-campus-video="loop"
       src={presentationMedia('videos/campus-loop.mp4')}
-      autoPlay={!isStatic}
+      autoPlay={!isStatic && phase !== 'intro'}
       loop
       muted
       playsInline
       preload="auto"
-      onLoadedMetadata={isStatic ? event => {
-        event.currentTarget.pause();
-        event.currentTarget.currentTime = 0;
-      } : undefined}
-      style={{
-        display: 'block',
-        width: '100%',
-        height: '100%',
-        objectFit: 'cover',
+      onLoadedMetadata={event => {
+        if (isStatic || phase === 'intro') {
+          event.currentTarget.pause();
+          event.currentTarget.currentTime = 0;
+        }
       }}
+      onLoadedData={handleLoopFrameReady}
+      onCanPlay={handleLoopFrameReady}
+      onPlaying={handleLoopFrameReady}
+      style={{...campusVideoStyle, opacity: !isStatic && phase === 'intro' ? 0 : 1}}
     />
+    {!isStatic && phase !== 'loop' && <video
+      ref={introRef}
+      data-campus-video="intro"
+      src={presentationMedia('videos/campus-intro.mp4')}
+      autoPlay
+      muted
+      playsInline
+      preload="auto"
+      onEnded={handleIntroEnded}
+      onError={handleIntroError}
+      style={campusVideoStyle}
+    />}
   </div>;
 }
 
@@ -66,7 +150,7 @@ export function SlideStage({slide, preview = false}: {
   >
     {/* The visual identity keeps the gallery player mounted between slides 3 and 4. */}
     {visual === 'campus' ? (
-      <CampusLoopVideo preview={previewMode}/>
+      <CampusStageVideo preview={previewMode}/>
     ) : visual ? (
       <SlidePlayer key={visual} {...slideVisuals[visual]} preview={previewMode}/>
     ) : null}

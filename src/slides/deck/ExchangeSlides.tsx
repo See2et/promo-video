@@ -1,6 +1,5 @@
 import {Fragment} from 'react';
 import {exchangeIntroSlide, exchangeVictorySlide} from '../../config/deck';
-import {colors} from '../../config/design';
 import type {SlideContentProps} from '../types';
 import {SlideHeader, SlideImage} from './SlidePrimitives';
 
@@ -14,10 +13,7 @@ export function ExchangeIntroSlide(_props: SlideContentProps) {
     <ul className="slide-exchange-intro__groups slide-enter slide-enter--delay-1" aria-label="参加団体">
       {exchangeIntroSlide.groups.map((item, index) => <Fragment key={item.name}>
         {index > 0 && <li className="slide-exchange-intro__cross" aria-hidden="true">×</li>}
-        <li
-          className="slide-exchange-intro__group"
-          style={{borderLeftColor: colors[item.accent]}}
-        >
+        <li className="slide-exchange-intro__group">
           {item.name}
         </li>
       </Fragment>)}

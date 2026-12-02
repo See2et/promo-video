@@ -65,9 +65,8 @@ export const exchangeIntroSlide = {
   kicker: '他大学との交流',
   heading: 'バーチャル早慶(+大和)戦！',
   groups: [
-    {name: '慶應義塾大学 SVRC', accent: 'keioRed' as const},
-    {name: '早稲田大学VTuber研究会XR部', accent: 'charcoal' as const},
-    {name: '大和大学 VRチーム', accent: 'keioBlue' as const},
+    {name: '早稲田大学VTuber研究会XR部'},
+    {name: '大和大学 VRチーム'},
   ] as const,
   yamatoThumbnail: {
     file: 'pictures/meetings/yamato-univ-thumbnail.jpg',
@@ -129,7 +128,7 @@ export const multilingualSlide = {
 } as const;
 
 export const vkasai2026Slide = {
-  kicker: '2026 開催実績',
+  kicker: 'V化祭2026',
   logo: {
     file: 'pictures/vkasai2026/vkasai-logo.png',
     alt: 'V化祭ロゴ',

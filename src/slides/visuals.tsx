@@ -1,5 +1,5 @@
 import {useCallback, useLayoutEffect, useRef, useState, type ComponentType} from 'react';
-import {AbsoluteFill, Freeze, useBufferState, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, Freeze, interpolate, useBufferState, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ActivityBackdrop} from '../components/ActivityBackdrop';
 import {Bamboo} from '../components/Bamboo';
 import {CampusBuildings} from '../components/CampusBuildings';
@@ -7,7 +7,7 @@ import {CampusMap} from '../components/CampusMap';
 import {ltShots} from '../config/assets';
 import {mapCredits} from '../config/copy';
 import {colors, layout, type} from '../config/design';
-import {campusFocus, campusProjection, clubRoomBuilding, mapView} from '../config/map';
+import {campusFocus, campusProjection, clubRoomBuilding, mapView, wideZoom} from '../config/map';
 import {ease} from '../config/motion';
 import {video} from '../config/timeline';
 import {FestivalGallery} from '../scenes/Festival';
@@ -17,6 +17,7 @@ import type {SlideVisual} from './types';
 
 export type SlideVisualProps = {paused?: boolean};
 
+export const campusIntroFrames = 3 * video.fps;
 export const campusLoopFrames = 36 * video.fps;
 const campusLoopZoom = 18.0;
 const campusLoopPitch = 49;
@@ -56,11 +57,22 @@ function isShotReady(layer: HTMLDivElement | null | undefined, startSeconds: num
   );
 }
 
-export function CampusLoop(_props: SlideVisualProps) {
-  const frame = useCurrentFrame();
-  const progress = ((frame % campusLoopFrames) + campusLoopFrames) % campusLoopFrames / campusLoopFrames;
-  const yaw = campusLoopStartYaw + progress * 360;
-  const {project} = campusProjection(campusLoopZoom, yaw, campusLoopPitch, campusFocus, campusLoopCenter);
+function CampusStageFrame({
+  zoom,
+  yaw,
+  pitch,
+  detail,
+  streets,
+  calloutOpacity,
+}: {
+  zoom: number;
+  yaw: number;
+  pitch: number;
+  detail: number;
+  streets: number;
+  calloutOpacity: number;
+}) {
+  const {project} = campusProjection(zoom, yaw, pitch, campusFocus, campusLoopCenter);
   const [clubX, clubY] = project(clubRoomBuilding.x, clubRoomBuilding.y, clubRoomBuilding.height);
 
   // Pull the callout smoothly inward toward the viewport center so it never jumps or clips across 360°.
@@ -79,12 +91,13 @@ export function CampusLoop(_props: SlideVisualProps) {
   );
 
   return <AbsoluteFill style={{background: colors.paper, fontFamily: type.family}}>
-    <CampusMap zoom={campusLoopZoom} yaw={yaw} pitch={campusLoopPitch} detail={1} streets={1}
+    <CampusMap zoom={zoom} yaw={yaw} pitch={pitch} detail={detail} streets={streets}
       focus={campusFocus} center={campusLoopCenter}
-      overlay={() => <div style={{
+      overlay={calloutOpacity > 0 ? () => <div style={{
         position: 'absolute',
         inset: 0,
         pointerEvents: 'none',
+        opacity: calloutOpacity,
       }}>
         <svg width={mapView.width} height={mapView.height} style={{position: 'absolute', inset: 0}}>
           <line
@@ -130,7 +143,7 @@ export function CampusLoop(_props: SlideVisualProps) {
         >
           SVRC 部室（Φ館）
         </div>
-      </div>}/>
+      </div> : undefined}/>
     <AbsoluteFill style={{
       background: colors.paper,
       clipPath: 'polygon(0 0, 900px 0, 816px 100%, 0 100%)',
@@ -149,6 +162,53 @@ export function CampusLoop(_props: SlideVisualProps) {
       {mapCredits.map}<br/>{mapCredits.buildings}
     </div>
   </AbsoluteFill>;
+}
+
+export function CampusIntro(_props: SlideVisualProps) {
+  const frame = useCurrentFrame();
+  const travel = interpolate(frame, [0, 152], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.bezier(0.13, 0, 0.79, 1),
+  });
+  const zoom = wideZoom + (campusLoopZoom - wideZoom) * travel;
+  const streets = ease(frame, 104, 24);
+  const detail = ease(frame, 118, 24);
+  const pitch = interpolate(frame, [104, 162], [0, campusLoopPitch], {
+    easing: Easing.inOut(Easing.sin),
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const yaw = interpolate(frame, [96, 162], [0, campusLoopStartYaw], {
+    easing: Easing.inOut(Easing.sin),
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const calloutOpacity = ease(frame, 144, 24);
+
+  return <CampusStageFrame
+    zoom={zoom}
+    yaw={yaw}
+    pitch={pitch}
+    detail={detail}
+    streets={streets}
+    calloutOpacity={calloutOpacity}
+  />;
+}
+
+export function CampusLoop(_props: SlideVisualProps) {
+  const frame = useCurrentFrame();
+  const progress = ((frame % campusLoopFrames) + campusLoopFrames) % campusLoopFrames / campusLoopFrames;
+  const yaw = campusLoopStartYaw + progress * 360;
+
+  return <CampusStageFrame
+    zoom={campusLoopZoom}
+    yaw={yaw}
+    pitch={campusLoopPitch}
+    detail={1}
+    streets={1}
+    calloutOpacity={1}
+  />;
 }
 
 function TanabataLoop(_props: SlideVisualProps) {
