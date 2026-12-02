@@ -1,5 +1,6 @@
 import {Fragment} from 'react';
 import {exchangeIntroSlide, exchangeVictorySlide} from '../../config/deck';
+import {colors} from '../../config/design';
 import type {SlideContentProps} from '../types';
 import {SlideHeader, SlideImage} from './SlidePrimitives';
 
@@ -56,7 +57,10 @@ export function ExchangeVictorySlide(_props: SlideContentProps) {
     <SlideHeader
       kicker={exchangeVictorySlide.kicker}
       kickerColor="keioBlue"
-      title={exchangeVictorySlide.heading}
+      title={<>
+        <span style={{color: colors.keioRed}}>{exchangeVictorySlide.headingAccent}</span>
+        {exchangeVictorySlide.headingSuffix}
+      </>}
     />
     <figure className="slide-exchange-victory__hero slide-enter slide-enter--delay-1">
       <div className="slide-photo-frame slide-photo-frame--16-9 slide-exchange-victory__frame">

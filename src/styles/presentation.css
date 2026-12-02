@@ -287,42 +287,34 @@ button:disabled {
   letter-spacing: -0.02em;
 }
 
-.slide-title__sub {
-  margin: calc(var(--u) * 34) 0 0;
-  font-size: calc(var(--u) * 40);
-  font-weight: 500;
-  color: var(--gray);
-  letter-spacing: 0.01em;
-}
-
 .slide-title__speakers {
   position: relative;
   padding-top: calc(var(--u) * 26);
   border-top: calc(var(--u) * 2) solid var(--charcoal);
   display: flex;
   align-items: flex-start;
-  gap: calc(var(--u) * 88);
+  gap: calc(var(--u) * 140);
   color: var(--paper);
 }
 
 .slide-title__speaker {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--u) * 6);
+  gap: calc(var(--u) * 10);
   white-space: nowrap;
 }
 
 .slide-title__speaker-role {
-  font-size: calc(var(--u) * 26);
-  font-weight: 600;
+  font-size: calc(var(--u) * 34);
+  font-weight: 700;
   line-height: 1.25;
   letter-spacing: 0.02em;
   color: var(--light-gray);
 }
 
 .slide-title__speaker-name {
-  font-size: calc(var(--u) * 44);
-  font-weight: 700;
+  font-size: calc(var(--u) * 66);
+  font-weight: 800;
   line-height: 1.2;
   letter-spacing: 0.015em;
   color: var(--paper);
@@ -543,14 +535,14 @@ button:disabled {
   padding: calc(var(--u) * 12) calc(var(--u) * 22);
   background: #1E1E1E;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: calc(var(--u) * 16);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--u) * 2);
   white-space: nowrap;
 }
 
 .slide-tanabata-book__stat-label {
-  font-size: calc(var(--u) * 22);
+  font-size: calc(var(--u) * 29);
   font-weight: 700;
   line-height: 1.2;
   color: var(--light-gray);
@@ -564,7 +556,7 @@ button:disabled {
 }
 
 .slide-tanabata-book__stat-value {
-  font-size: calc(var(--u) * 48);
+  font-size: calc(var(--u) * 76);
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -572,7 +564,7 @@ button:disabled {
 }
 
 .slide-tanabata-book__stat-unit {
-  font-size: calc(var(--u) * 24);
+  font-size: calc(var(--u) * 35);
   font-weight: 800;
   color: var(--keio-yellow);
 }
@@ -612,6 +604,7 @@ button:disabled {
   line-height: 1.32;
   color: var(--paper);
   word-break: auto-phrase;
+  font-feature-settings: 'palt';
 }
 
 .slide-tanabata-book__topic::before {
@@ -820,6 +813,27 @@ button:disabled {
   font-weight: 800;
   line-height: 1.3;
   color: var(--paper);
+}
+
+.slide-lt .slide-lt__content {
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slide-lt__badge {
+  align-self: flex-start;
+  margin: 0 0 calc(var(--u) * 20);
+  padding: calc(var(--u) * 10) calc(var(--u) * 24);
+  background: var(--keio-red);
+  color: var(--paper);
+  font-size: calc(var(--u) * 32);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 /* =========================
@@ -1108,11 +1122,11 @@ button:disabled {
 }
 
 .slide-vkasai26__marquee-track--left {
-  animation: vkasai26-marquee 48s linear infinite;
+  animation: vkasai26-marquee 84s linear infinite;
 }
 
 .slide-vkasai26__marquee-track--right {
-  animation: vkasai26-marquee 52s linear infinite reverse;
+  animation: vkasai26-marquee 90s linear infinite reverse;
 }
 
 .slide-vkasai26__chip {
@@ -1192,6 +1206,7 @@ button:disabled {
   line-height: 1.18;
   color: var(--ink);
   white-space: nowrap;
+  font-feature-settings: 'palt';
 }
 
 .slide-vkasai__cta {

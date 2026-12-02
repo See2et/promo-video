@@ -34,7 +34,7 @@ export function ResearchVisionSlide(_props: SlideContentProps) {
         <svg viewBox="0 0 820 460" className="slide-diagram-svg" aria-label="各研究室に散らばったXR研究の学生がSVRCに集まる構図">
           <text x={24} y={30} fontSize={23} fontWeight={700} fill={colors.charcoal}>各研究室のXR研究の学生</text>
           {scatteredNodes.map(node => <g key={`${node.x}-${node.y}`}>
-            <line x1={node.x} y1={node.y} x2={492} y2={236} stroke={colors.lightGray} strokeWidth={3}/>
+            <line x1={node.x} y1={node.y} x2={492} y2={236} stroke={colors.gray} strokeWidth={4}/>
             <circle cx={node.x} cy={node.y} r={14} fill={colors.charcoal}/>
           </g>)}
           <line x1={264} y1={236} x2={472} y2={236} stroke={colors.keioRed} strokeWidth={6}/>
@@ -51,7 +51,8 @@ export function ResearchVisionSlide(_props: SlideContentProps) {
 
 export function ResearchLtSlide(_props: SlideContentProps) {
   return <section className="slide-body slide-split-right slide-lt">
-    <div className="slide-split-right__content slide-enter">
+    <div className="slide-split-right__content slide-lt__content slide-enter">
+      <p className="slide-lt__badge">{researchLtSlide.badge}</p>
       <h1 className="slide-split-right__heading">{researchLtSlide.heading}</h1>
       <ul className="slide-lt__keywords">
         {researchLtSlide.keywords.map(keyword => <li key={keyword} className="slide-lt__keyword">

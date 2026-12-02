@@ -11,7 +11,6 @@ export function TitleSlide(_props: SlideContentProps) {
         <span className="slide-title__line"><span className="slide-title__brand">SVRC</span>の</span>
         <span className="slide-title__line">今までとこれから</span>
       </h1>
-      <p className="slide-title__sub">{deckMeta.clubFullName}</p>
     </div>
     <footer className="slide-title__speakers slide-enter slide-enter--delay-1">
       {deckMeta.speakers.map(speaker => <div key={speaker.name} className="slide-title__speaker">

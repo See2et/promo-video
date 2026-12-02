@@ -1,5 +1,5 @@
 import {endingCodes, exchangePhotos, festivalPhotos, meetingPhotos, panelSlots} from './assets';
-import {festival, location, opening} from './copy';
+import {festival, location} from './copy';
 
 export const deckMeta = {
   title: 'SVRCの今までとこれから',
@@ -8,13 +8,12 @@ export const deckMeta = {
     {role: '総合政策学部 1年生', name: 'nyamunya'},
   ] as const,
   affiliation: `${location.university} ${location.place}${location.facility} VRサークル`,
-  clubFullName: opening.fullName,
 } as const;
 
 export const overviewSlide = {
   eyebrow: `${location.university} ${location.place}${location.facility}（SFC）`,
   heading: 'SVRCとは？',
-  lead: '慶應義塾大学湘南藤沢キャンパス（SFC）に拠点を置くVRサークル',
+  lead: 'SFCに拠点を置くVRサークル',
   photos: [
     panelSlots.room[0],
     panelSlots.room[1],
@@ -28,7 +27,7 @@ export const tanabataExpoSlide = {
   pillars: [
     {
       label: 'VR体験会',
-      detail: '無料VR体験',
+      detail: '無料体験',
       metric: {label: '有料フルトラ体験', value: '35', unit: '件'},
     },
     {
@@ -84,8 +83,9 @@ export const exchangeIntroSlide = {
 } as const;
 
 export const exchangeVictorySlide = {
-  kicker: exchangeIntroSlide.kicker,
-  heading: exchangeIntroSlide.heading,
+  kicker: exchangeIntroSlide.heading,
+  headingAccent: '慶應',
+  headingSuffix: 'が優勝！',
   screenshot: {
     file: 'pictures/meetings/sokei-yamato-winner.jpg',
     alt: 'バーチャル早慶(+大和)戦の優勝発表画面「優勝は... 慶應義塾大学」',
@@ -106,6 +106,7 @@ export const researchVisionSlide = {
 } as const;
 
 export const researchLtSlide = {
+  badge: '隔週「ゆるばた会」の企画',
   heading: 'できたよ報告LT会',
   keywords: [
     '制作・開発の進捗共有',
@@ -173,7 +174,7 @@ export const vkasaiSlide = {
     alt: 'V化祭2027 公式ポスター（2027年3月12日・13日開催、Back to the VR、NUMA・JVSL主催）',
   },
   callHeadline: 'みなさんも出展しませんか？',
-  recruitmentStart: '2026年12月1日 募集開始',
+  recruitmentStart: '出展団体 募集中',
   deadline: '応募締切：12月15日（火）',
   codes: [
     {
